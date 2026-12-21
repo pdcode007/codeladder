@@ -69,7 +69,7 @@ function Workspace({ ws }: { ws: IssueWorkspace }) {
           <p className="font-mono text-[11px] text-muted-foreground">
             {issue.repo}#{issue.issueNumber}
           </p>
-          <h1 className="truncate font-sans text-base font-normal">{issue.title}</h1>
+          <h1 className="truncate font-sans text-base font-semibold">{issue.title}</h1>
         </div>
         <MatchMeter value={issue.matchPercent} className="ml-2" />
         <a href={issue.url} target="_blank" rel="noreferrer" className={cn(buttonVariants({ size: "sm" }), "ml-auto gap-1.5 rounded-full bg-brand-gradient")}>

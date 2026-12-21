@@ -16,8 +16,8 @@ export function Logo({ className, href = "/" }: { className?: string; href?: str
           />
         </svg>
       </span>
-      <span className="font-heading text-[15px] font-medium tracking-tight">
-        Code<span className="font-accent text-[17px] text-brand-sky">Ladder</span>
+      <span className="font-heading text-sm font-semibold tracking-wide">
+        Code<span className="text-brand-gradient">Ladder</span>
       </span>
     </Link>
   );

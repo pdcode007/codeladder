@@ -57,7 +57,7 @@ export default function SkillCheckPage() {
           return (
             <>
               <div className="mt-3 flex flex-wrap items-start justify-between gap-4">
-                <h1 className="max-w-xl text-3xl font-normal leading-tight">{check.title}</h1>
+                <h1 className="max-w-xl text-3xl font-semibold leading-tight">{check.title}</h1>
                 <div className={cn("flex items-center gap-2 rounded-full border px-4 py-2 font-mono text-lg tabular-nums", timer.left < 120_000 ? "border-destructive/50 text-destructive" : "border-border")}>
                   <Clock className="size-4" /> {timer.label}
                 </div>
@@ -136,7 +136,7 @@ function ResultCard({ result }: { result: SkillCheckResult }) {
         <div className="bg-brand-gradient px-6 py-8 text-white">
           <Trophy className="size-8" />
           <p className="mt-4 font-mono text-xs uppercase tracking-[0.2em] opacity-80">You start on</p>
-          <h1 className="mt-1 text-4xl font-normal">Rung {result.overallRung}</h1>
+          <h1 className="mt-1 text-4xl font-semibold">Rung {result.overallRung}</h1>
           <p className="mt-1 text-lg opacity-90">{RUNG_NAMES[result.overallRung]}</p>
           <p className="mt-3 text-sm opacity-80">Finished in {Math.max(1, Math.round(result.totalSeconds / 60))} minutes.</p>
         </div>

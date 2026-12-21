@@ -34,7 +34,7 @@ const ROLES: Role[] = ["student", "company", "mentor", "admin"];
 /** H6 admin panel, H7 "log in as", H8 feature flags. */
 export default function AdminPage() {
   return (
-    <PageContainer eyebrow="Admin" title="Admin *panel*" description="Manage users, invites, content and feature flags.">
+    <PageContainer eyebrow="Admin" title="Admin panel" description="Manage users, invites, content and feature flags.">
       <Tabs defaultValue="users">
         <TabsList className="mb-4">
           <TabsTrigger value="users">Users</TabsTrigger>

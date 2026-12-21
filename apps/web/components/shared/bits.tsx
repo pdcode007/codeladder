@@ -77,9 +77,9 @@ export function MatchMeter({ value, className }: { value: number; className?: st
 
 export function StatCard({ label, value, hint, className }: { label: string; value: React.ReactNode; hint?: string; className?: string }) {
   return (
-    <div className={cn("rounded-2xl glass p-4", className)}>
+    <div className={cn("rounded-xl border border-border bg-card p-4 shadow-card", className)}>
       <p className="text-xs text-muted-foreground">{label}</p>
-      <p className="mt-1 font-serif text-4xl italic leading-none text-brand-sky tabular-nums">{value}</p>
+      <p className="mt-1 font-heading text-2xl tabular-nums">{value}</p>
       {hint && <p className="mt-1 text-xs text-muted-foreground">{hint}</p>}
     </div>
   );
@@ -88,7 +88,7 @@ export function StatCard({ label, value, hint, className }: { label: string; val
 export function SectionTitle({ children, action, id }: { children: React.ReactNode; action?: React.ReactNode; id?: string }) {
   return (
     <div id={id} className="mb-3 flex scroll-mt-24 items-center justify-between gap-3">
-      <h2 className="font-heading text-base font-medium">{children}</h2>
+      <h2 className="font-heading text-base">{children}</h2>
       {action}
     </div>
   );

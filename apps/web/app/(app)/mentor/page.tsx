@@ -19,7 +19,7 @@ export default function MentorDashboardPage() {
   const sign = useMutation((id: string) => api<Milestone>(`/api/milestones/${id}`, { method: "PATCH", body: { signedOff: true } }));
 
   return (
-    <PageContainer eyebrow="Faculty / Mentor" title={state.data ? `Hello, *${state.data.mentor.name}*` : "Your teams"} description="Five-line summaries of each team's week, and milestones waiting for your sign-off.">
+    <PageContainer eyebrow="Faculty / Mentor" title={state.data ? `Hello, ${state.data.mentor.name}` : "Your teams"} description="Five-line summaries of each team's week, and milestones waiting for your sign-off.">
       <Async state={state} loading={<LoadingState rows={4} />}>
         {(d) => (
           <div className="space-y-8">

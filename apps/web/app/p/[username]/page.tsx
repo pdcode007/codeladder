@@ -66,7 +66,7 @@ export default function ProfilePage({ params }: PageProps<"/p/[username]">) {
                         <AvatarFallback className="bg-brand-gradient text-xl text-white">{initials(student.name)}</AvatarFallback>
                       </Avatar>
                       <div>
-                        <h1 className="text-xl font-normal">{student.name}</h1>
+                        <h1 className="text-xl font-semibold">{student.name}</h1>
                         <p className="font-mono text-xs text-muted-foreground">@{student.username}</p>
                       </div>
                       <p className="text-sm text-muted-foreground">{student.bio}</p>

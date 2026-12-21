@@ -28,7 +28,7 @@ export default function CompanyDashboardPage() {
   return (
     <PageContainer
       eyebrow="Company"
-      title={state.data ? `Welcome back, *${state.data.company.name}*` : "Company *dashboard*"}
+      title={state.data ? state.data.company.name : "Company dashboard"}
       description="Post problems, pick students by verified skills, and rate their work."
       actions={
         <Link href="/company/new" className={cn(buttonVariants({ size: "lg" }), "h-10 gap-2 rounded-full bg-brand-gradient px-5")}>

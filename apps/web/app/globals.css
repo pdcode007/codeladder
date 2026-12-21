@@ -6,7 +6,7 @@
 
 /*
  * CodeLadder design tokens.
- * Deep navy theme with electric-blue glow and light sans + serif-italic type (UI reference).
+ * Deep navy theme with electric-blue accents (colours from the UI reference).
  * Components must use these tokens (bg-background, text-primary, shadow-glow, ...)
  * and never raw colour values.
  */
@@ -64,9 +64,8 @@
   --color-sidebar-ring: var(--sidebar-ring);
 
   /* Typography (fonts loaded with next/font in app/layout.tsx) */
-  --font-sans: var(--font-inter);
-  --font-heading: var(--font-inter);
-  --font-serif: var(--font-instrument-serif);
+  --font-sans: var(--font-poppins);
+  --font-heading: var(--font-unbounded);
   --font-mono: var(--font-jetbrains-mono);
 
   /* Corner radius */
@@ -158,82 +157,37 @@
   h1,
   h2,
   h3 {
-    @apply font-heading tracking-[-0.025em];
+    @apply font-heading tracking-tight;
   }
 }
 
 /* Reusable brand utilities */
 @utility bg-brand-gradient {
-  background-image: linear-gradient(180deg, oklch(0.72 0.17 255), var(--brand-blue) 55%, var(--brand-indigo));
+  background-image: linear-gradient(
+    120deg,
+    var(--brand-sky),
+    var(--brand-blue) 45%,
+    var(--brand-indigo)
+  );
 }
 
 @utility text-brand-gradient {
-  background-image: linear-gradient(100deg, var(--brand-ice), var(--brand-sky) 45%, var(--brand-blue));
+  background-image: linear-gradient(
+    100deg,
+    var(--brand-ice),
+    var(--brand-sky) 45%,
+    var(--brand-blue)
+  );
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
 }
 
-/* Serif italic accent word inside a heading ("with AI-led *automation*") */
-@utility font-accent {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-}
-
-/* Page canvas: blue light pooling from the top */
+/* Soft blue glow pooling from the top, behind hero areas and the app canvas */
 @utility bg-brand-aura {
   background-image:
-    radial-gradient(70rem 26rem at 50% -12rem, oklch(0.55 0.2 262 / 22%), transparent 70%),
-    radial-gradient(40rem 30rem at 100% 0%, oklch(0.5 0.21 270 / 10%), transparent 60%);
-}
-
-/* Hero spotlight: the bright blue bloom behind the landing headline */
-@utility bg-hero-glow {
-  background-image:
-    radial-gradient(46rem 30rem at 50% 0%, oklch(0.62 0.21 262 / 85%), oklch(0.45 0.2 266 / 45%) 40%, transparent 72%),
-    radial-gradient(90rem 40rem at 50% -10rem, oklch(0.4 0.17 266 / 50%), transparent 70%);
-}
-
-/* Glass panel: translucent navy, hairline border, soft top highlight */
-@utility glass {
-  background-image: linear-gradient(180deg, oklch(0.24 0.07 262 / 55%), oklch(0.16 0.045 266 / 55%));
-  border: 1px solid oklch(0.8 0.08 255 / 14%);
-  box-shadow: 0 1px 0 0 oklch(1 0 0 / 7%) inset, 0 20px 50px -24px oklch(0.05 0.03 268 / 95%);
-  backdrop-filter: blur(14px);
-}
-
-/* Small rounded label above headings ("+ About our company") */
-@utility eyebrow-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  border-radius: 9999px;
-  border: 1px solid oklch(0.8 0.08 255 / 18%);
-  background: oklch(0.25 0.06 262 / 45%);
-  padding: 0.25rem 0.75rem;
-  font-size: 0.75rem;
-  line-height: 1rem;
-  color: oklch(0.9 0.03 250);
-}
-
-/* Twinkling four-point sparkles in the hero */
-@keyframes cl-twinkle {
-  0%, 100% { opacity: 0.35; transform: scale(0.85); }
-  50% { opacity: 1; transform: scale(1); }
-}
-.cl-sparkle {
-  position: absolute;
-  width: 14px;
-  height: 14px;
-  background: radial-gradient(circle, oklch(1 0 0) 0 1.5px, oklch(0.9 0.06 240 / 60%) 2px, transparent 7px);
-  border-radius: 9999px;
-  filter: drop-shadow(0 0 6px oklch(0.85 0.1 245));
-  animation: cl-twinkle 3.2s ease-in-out infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .cl-sparkle { animation: none; }
+    radial-gradient(60rem 30rem at 85% -10%, oklch(0.55 0.2 262 / 22%), transparent 60%),
+    radial-gradient(40rem 24rem at 0% 0%, oklch(0.5 0.21 270 / 14%), transparent 60%);
 }
 
 /* Monaco: line highlight used by explainer references */

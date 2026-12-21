@@ -33,7 +33,7 @@ function Issues() {
   const langs = useMemo(() => ["All", ...new Set((state.data ?? []).map((i) => i.language).filter(Boolean))], [state.data]);
 
   return (
-    <PageContainer eyebrow="Rung 2 · Open source" title="Live issues *for you*" description="Good-first issues from active repos, ranked by how well they fit your skills — and whether they close a gap.">
+    <PageContainer eyebrow="Rung 2 · Open source" title="Live issues for you" description="Good-first issues from active repos, ranked by how well they fit your skills — and whether they close a gap.">
       <div className="mb-5 flex flex-wrap items-center gap-3">
         <label className="flex h-9 w-72 items-center gap-2 rounded-full border border-border bg-surface px-3 text-sm focus-within:border-primary/50">
           <Search className="size-4 text-muted-foreground" />

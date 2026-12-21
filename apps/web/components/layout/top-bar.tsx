@@ -42,7 +42,7 @@ export function TopBar() {
           </button>
         </div>
       )}
-      <header className="sticky top-0 z-40 flex h-topbar items-center gap-4 border-b border-border bg-background/55 px-5 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 flex h-topbar items-center gap-4 border-b border-border bg-background/80 px-5 backdrop-blur-xl">
         <div className="flex w-[calc(var(--spacing-sidebar)-1.25rem)] shrink-0 items-center">
           <Logo />
         </div>

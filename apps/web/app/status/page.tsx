@@ -32,7 +32,7 @@ export default function StatusPage() {
         <div className="mb-6 flex items-end justify-between gap-4">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">System status</p>
-            <h1 className="mt-2 text-3xl font-normal">
+            <h1 className="mt-2 text-3xl font-semibold">
               {state.data ? (state.data.checks.every((c) => c.ok) ? "All systems go" : "Something needs attention") : "Checking…"}
             </h1>
             {state.data && (

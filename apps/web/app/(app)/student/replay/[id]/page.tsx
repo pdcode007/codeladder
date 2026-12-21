@@ -63,7 +63,7 @@ function Workspace({ ws }: { ws: ReplayWorkspace }) {
           <p className="font-mono text-[11px] text-muted-foreground">
             {issue.repo}#{issue.issueNumber} · commit {issue.parentCommit.slice(0, 7)}
           </p>
-          <h1 className="truncate font-sans text-base font-normal">{issue.title}</h1>
+          <h1 className="truncate font-sans text-base font-semibold">{issue.title}</h1>
         </div>
         <DifficultyBadge difficulty={issue.difficulty} />
         <div className="ml-auto flex items-center gap-2">

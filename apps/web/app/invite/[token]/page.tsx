@@ -46,7 +46,7 @@ export default function InvitePage({ params }: PageProps<"/invite/[token]">) {
                     {info.role === "company" ? <Building2 className="size-5" /> : <GraduationCap className="size-5" />}
                   </span>
                   <div>
-                    <h1 className="text-2xl font-normal">You&apos;re invited</h1>
+                    <h1 className="text-2xl font-semibold">You&apos;re invited</h1>
                     <p className="mt-2 text-muted-foreground">
                       {info.role === "company" ? `Join ${info.companyName ?? "your company"} on CodeLadder to post problems and rate student work.` : "Join CodeLadder as a faculty guide or industry mentor."}
                     </p>

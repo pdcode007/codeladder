@@ -24,7 +24,7 @@ export default function ReplayListPage() {
   return (
     <PageContainer
       eyebrow="Rung 2 · Practice"
-      title="Replay *mode*"
+      title="Replay mode"
       description="Each issue was fixed for real. We rewind the repo to just before the fix — you write your own, run the real tests, then compare with what was merged."
     >
       <div className="mb-5 flex flex-wrap items-center gap-2">

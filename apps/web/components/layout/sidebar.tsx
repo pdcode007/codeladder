@@ -21,9 +21,9 @@ export function Sidebar() {
   };
 
   return (
-    <aside className="sticky top-topbar hidden h-[calc(100dvh-var(--spacing-topbar))] w-sidebar shrink-0 flex-col border-r border-sidebar-border bg-sidebar backdrop-blur-xl md:flex">
+    <aside className="sticky top-topbar hidden h-[calc(100dvh-var(--spacing-topbar))] w-sidebar shrink-0 flex-col border-r border-sidebar-border bg-sidebar md:flex">
       <div className="px-5 pb-2 pt-5">
-        <p className="eyebrow-pill">
+        <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-primary">
           {inAdmin ? "Admin" : ROLE_LABELS[role]} view
         </p>
       </div>
@@ -48,14 +48,17 @@ export function Sidebar() {
                       className={cn(
                         "group relative flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors outline-none focus-visible:ring-2 focus-visible:ring-sidebar-ring",
                         active
-                          ? "bg-brand-gradient text-white shadow-[0_6px_20px_-8px_oklch(0.64_0.19_262/80%)]"
+                          ? "bg-sidebar-accent text-sidebar-accent-foreground"
                           : "text-sidebar-foreground hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground",
                       )}
                     >
+                      {active && (
+                        <span className="absolute inset-y-1.5 left-0 w-0.5 rounded-full bg-brand-gradient" />
+                      )}
                       <Icon
                         className={cn(
                           "size-4 shrink-0",
-                          active ? "text-white" : "text-muted-foreground group-hover:text-foreground",
+                          active ? "text-primary" : "text-muted-foreground group-hover:text-foreground",
                         )}
                         aria-hidden
                       />
@@ -69,7 +72,7 @@ export function Sidebar() {
         ))}
       </nav>
 
-      <div className="m-3 rounded-2xl glass p-4">
+      <div className="m-3 rounded-xl border border-border bg-surface p-4">
         <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">{mocks ? "Demo mode" : "Live"}</p>
         <p className="mt-1 text-xs text-muted-foreground">
           {mocks ? "Mock data — switch roles at the top. Changes reset when the server restarts." : "Connected to GitHub, the database and the AI service."}

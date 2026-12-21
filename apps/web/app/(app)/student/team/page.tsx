@@ -19,7 +19,7 @@ export default function MyTeamRedirect() {
   }, [teamId, router]);
 
   return (
-    <PageContainer eyebrow="Rung 4" title="My *team*">
+    <PageContainer eyebrow="Rung 4" title="My team">
       {state.error ? (
         <ErrorState error={state.error} onRetry={state.reload} />
       ) : !state.data || teamId ? (

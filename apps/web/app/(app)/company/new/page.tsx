@@ -35,7 +35,7 @@ function NewProblem() {
   const current = problem ?? existing.data ?? null;
 
   return (
-    <PageContainer eyebrow="Post a problem" title={current ? "Check the task *card*" : "Describe your *problem*"} description={current ? "We structured your description. Edit anything, then publish." : "Write it however it comes out — bullet points, a Slack message, a PDF brief. We'll turn it into a clear task card."}>
+    <PageContainer eyebrow="Post a problem" title={current ? "Check the task card" : "Describe your problem"} description={current ? "We structured your description. Edit anything, then publish." : "Write it however it comes out — bullet points, a Slack message, a PDF brief. We'll turn it into a clear task card."}>
       {editId && existing.error ? (
         <ErrorState error={existing.error} onRetry={existing.reload} />
       ) : editId && !current ? (

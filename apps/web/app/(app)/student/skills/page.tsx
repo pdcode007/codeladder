@@ -18,7 +18,7 @@ export default function SkillsPage() {
   const gaps = useApi<GapsResponse>("/api/me/gaps");
 
   return (
-    <PageContainer eyebrow="Proof" title="Skills & *gaps*" description="Verified skills are backed by a replay, merged PR, explain-back or company rating. Gaps show what the next rung needs — and the quickest way to close each one.">
+    <PageContainer eyebrow="Proof" title="Skills & gaps" description="Verified skills are backed by a replay, merged PR, explain-back or company rating. Gaps show what the next rung needs — and the quickest way to close each one.">
       <div className="grid gap-6 xl:grid-cols-[1fr_24rem]">
         <section>
           <Async state={skills} isEmpty={(d) => d.length === 0} empty={<EmptyState title="No skills yet" body="Take the skill check, then try a replay — your first skill shows up here." />}>

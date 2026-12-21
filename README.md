@@ -39,6 +39,20 @@ npm run dev:ai               # http://localhost:8000/docs
 7. `npm run dev` and sign in with GitHub. Usernames listed in `ADMIN_GITHUB_USERNAMES` become admins.
 8. Open `/status` to see which parts are connected (H12).
 
+## Deploy the web app on Vercel
+
+1. Import the repo in Vercel and set **Root Directory** to `apps/web`. Vercel detects Next.js and the npm workspaces on its own. No `vercel.json` is needed.
+2. Add environment variables in Vercel → Settings → Environment Variables (never commit them):
+   - **Demo deploy:** `USE_MOCKS=true`, `DEMO_MODE=true`, `AUTH_SECRET` (any long random string).
+   - **Real deploy:** every variable from [Environment](#environment). Set `APP_URL` to your Vercel URL, and update the GitHub OAuth callback to `https://<your-app>/api/auth/callback/github`.
+3. Deploy. The build runs `prisma generate && next build`, which needs no database, so a demo deploy works with no DB at all.
+
+Notes:
+
+- The landing page is static (served from the CDN). Every other route is a serverless function.
+- Mock-mode data lives in memory per function instance. On Vercel, demo edits (applications, ratings…) can reset between requests. Use real mode for anything persistent.
+- Run Postgres (e.g. Neon or Supabase with pgvector), Redis (e.g. Upstash), the AI service and the worker elsewhere. Point `DATABASE_URL`, `REDIS_URL` and `AI_SERVICE_URL` at them, and run `npm run db:deploy -w @codeladder/web` once against the production database.
+
 ## Repository layout
 
 | Path | What it is |

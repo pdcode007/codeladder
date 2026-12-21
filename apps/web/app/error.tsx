@@ -16,7 +16,7 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
         <span className="mx-auto grid size-14 place-items-center rounded-full bg-destructive/15 text-destructive">
           <AlertTriangle className="size-6" />
         </span>
-        <h1 className="text-2xl font-normal">Something broke on this page</h1>
+        <h1 className="text-2xl font-semibold">Something broke on this page</h1>
         <p className="text-muted-foreground">It&apos;s not you. Try again — if it keeps happening, send us the code below.</p>
         {error.digest && <p className="font-mono text-xs text-muted-foreground">Error ID: {error.digest}</p>}
         <div className="flex justify-center gap-3">

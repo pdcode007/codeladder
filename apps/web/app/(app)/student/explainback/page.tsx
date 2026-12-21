@@ -22,7 +22,7 @@ const STATUS_LABEL: Record<ExplainBack["status"], { label: string; cls: string }
 export default function ExplainBackListPage() {
   const state = useApi<ExplainBack[]>("/api/explain-back");
   return (
-    <PageContainer eyebrow="Verification" title="Explain-back *checks*" description="Three short questions about code you wrote. Pass two of three and the skill is verified on your profile.">
+    <PageContainer eyebrow="Verification" title="Explain-back checks" description="Three short questions about code you wrote. Pass two of three and the skill is verified on your profile.">
       <Async
         state={state}
         isEmpty={(d) => d.length === 0}

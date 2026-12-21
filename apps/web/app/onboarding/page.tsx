@@ -47,7 +47,7 @@ export default function OnboardingPage() {
       </div>
 
       <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">Let&apos;s find your rung</p>
-      <h1 className="mt-3 text-3xl font-normal leading-tight md:text-4xl">{q.q}</h1>
+      <h1 className="mt-3 text-3xl font-semibold leading-tight md:text-4xl">{q.q}</h1>
 
       <div className="mt-10 grid gap-4 sm:grid-cols-2">
         {[true, false].map((v) => {

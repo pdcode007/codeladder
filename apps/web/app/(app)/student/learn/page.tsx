@@ -24,7 +24,7 @@ export default function LearnPage() {
   );
 
   return (
-    <PageContainer eyebrow="Rung 1" title="Learn *Git*" description="Short lessons, then practise in a real sandbox repo. A bot reviews every PR you open there.">
+    <PageContainer eyebrow="Rung 1" title="Learn Git" description="Short lessons, then practise in a real sandbox repo. A bot reviews every PR you open there.">
       <Async state={state} isEmpty={(d) => d.lessons.length === 0} empty={<EmptyState title="No lessons yet" body="An admin needs to add lessons." />}>
         {(data) => {
           const lesson = data.lessons.find((l) => l.id === selected) ?? data.lessons.find((l) => l.completedStepIds.length < l.steps.length) ?? data.lessons[0];

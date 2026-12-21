@@ -28,7 +28,7 @@ export default function StudentDashboard() {
   const gaps = useApi<GapsResponse>("/api/me/gaps");
 
   return (
-    <PageContainer eyebrow="Dashboard" title={me.data?.student ? `Welcome back, *${me.data.student.name.split(" ")[0]}*` : "Your *dashboard*"} description="Where you are on the ladder, and the one thing to do next.">
+    <PageContainer eyebrow="Dashboard" title={me.data?.student ? `Hi ${me.data.student.name.split(" ")[0]} 👋` : "Your dashboard"} description="Where you are on the ladder, and the one thing to do next.">
       <Async state={me} loading={<LoadingState rows={4} />}>
         {(data) =>
           !data.student ? (

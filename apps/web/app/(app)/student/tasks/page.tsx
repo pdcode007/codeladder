@@ -47,7 +47,7 @@ function Tasks() {
   const setOpen = (id: string | null) => router.replace(id ? `/student/tasks?open=${id}` : "/student/tasks", { scroll: false });
 
   return (
-    <PageContainer eyebrow="Rungs 3–4" title="Micro-tasks & *projects*" description="Real problems from verified companies. Finish one, get rated, and your rating becomes proof on your profile.">
+    <PageContainer eyebrow="Rungs 3–4" title="Micro-tasks & projects" description="Real problems from verified companies. Finish one, get rated, and your rating becomes proof on your profile.">
       <div className="mb-5 flex flex-wrap gap-2">
         {(["all", "micro_task", "project", "mine"] as const).map((t) => (
           <button key={t} onClick={() => setTab(t)} className={cn("rounded-full border px-3 py-1 text-xs", tab === t ? "border-primary/60 bg-primary/10" : "border-border text-muted-foreground hover:text-foreground")}>
