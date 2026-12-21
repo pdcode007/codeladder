@@ -1,0 +1,590 @@
+// CodeLadder database schema. Prisma (this file) owns the schema and migrations;
+// the AI service reads/writes the same tables with SQLAlchemy.
+
+generator client {
+  provider        = "prisma-client"
+  output          = "../generated/prisma"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  extensions = [vector]
+}
+
+enum Role {
+  student
+  company
+  mentor
+  admin
+}
+
+enum SkillLevel {
+  Beginner
+  Working
+  Strong
+}
+
+enum EvidenceType {
+  replay
+  pr
+  explain_back
+  company_rating
+  mentor_note
+}
+
+enum Difficulty {
+  Easy
+  Medium
+  Hard
+}
+
+enum ProblemType {
+  micro_task
+  project
+}
+
+enum ProblemStatus {
+  draft
+  open
+  in_progress
+  review
+  closed
+}
+
+enum ApplicationStatus {
+  pending
+  shortlisted
+  accepted
+  rejected
+}
+
+enum ContributionStatus {
+  open
+  merged
+  closed
+}
+
+enum MilestoneStatus {
+  todo
+  doing
+  done
+}
+
+enum NotificationKind {
+  task_accepted
+  pr_merged
+  explain_back_ready
+  rating_received
+}
+
+// ---------------------------------------------------------------- users + auth
+
+model College {
+  id    String @id @default(cuid())
+  name  String @unique
+  users User[]
+}
+
+model User {
+  id             String    @id @default(cuid())
+  githubId       String?   @unique
+  githubUsername String?   @unique
+  name           String?
+  email          String?   @unique
+  emailVerified  DateTime?
+  image          String?
+  role           Role      @default(student)
+  collegeId      String?
+  createdAt      DateTime  @default(now())
+
+  college        College?        @relation(fields: [collegeId], references: [id])
+  accounts       Account[]
+  sessions       Session[]
+  studentProfile StudentProfile?
+  mentorProfile  MentorProfile?
+  companyMember  CompanyMember?
+  skills         StudentSkill[]
+  evidence       Evidence[]
+  lessonProgress LessonProgress[]
+  skillChecks    SkillCheck[]
+  replayAttempts ReplayAttempt[]
+  contributions  Contribution[]
+  explainBacks   ExplainBack[]
+  applications   Application[]
+  submissions    Submission[]
+  ratings        Rating[]
+  teamMembers    TeamMember[]
+  notifications  Notification[]
+  sandboxReviews SandboxReview[]
+  guidedTeams    Team[]          @relation("FacultyGuide")
+  mentoredTeams  Team[]          @relation("Mentor")
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+/// Company and mentor accounts are created from invite links issued in /admin (F1).
+model Invite {
+  id        String    @id @default(cuid())
+  token     String    @unique
+  role      Role
+  companyId String?
+  note      String?
+  createdAt DateTime  @default(now())
+  usedAt    DateTime?
+  usedById  String?
+}
+
+model StudentProfile {
+  userId            String  @id
+  year              Int     @default(1)
+  branch            String  @default("")
+  bio               String  @default("")
+  currentRung       Int     @default(0)
+  onboardingAnswers Json?
+  workStyle         Json?
+  hoursPerWeek      Int     @default(6)
+  /// { profilePublic, showCompanyWork, showScores }
+  visibility        Json    @default("{\"profilePublic\":true,\"showCompanyWork\":true,\"showScores\":true}")
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model MentorProfile {
+  userId      String   @id
+  kind        String   @default("faculty") // faculty | industry
+  title       String   @default("")
+  domain      String[]
+  capacity    Int      @default(3)
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// ---------------------------------------------------------------- skills + evidence
+
+model Skill {
+  id            String         @id
+  name          String         @unique
+  group         String
+  aliases       String[]
+  studentSkills StudentSkill[]
+  evidence      Evidence[]
+}
+
+model StudentSkill {
+  id        String     @id @default(cuid())
+  studentId String
+  skillId   String
+  rung      Int        @default(0)
+  level     SkillLevel @default(Beginner)
+  verified  Boolean    @default(false)
+  updatedAt DateTime   @updatedAt
+  student   User       @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  skill     Skill      @relation(fields: [skillId], references: [id])
+
+  @@unique([studentId, skillId])
+}
+
+model Evidence {
+  id         String       @id @default(cuid())
+  studentId  String
+  skillId    String
+  type       EvidenceType
+  title      String
+  url        String?
+  score      Float?
+  isPrivate  Boolean      @default(false)
+  verifiedBy String?
+  createdAt  DateTime     @default(now())
+  student    User         @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  skill      Skill        @relation(fields: [skillId], references: [id])
+
+  @@index([studentId])
+}
+
+// ---------------------------------------------------------------- onboarding, lessons, sandbox
+
+model SkillCheck {
+  id          String    @id @default(cuid())
+  studentId   String
+  variant     String
+  /// [{ id, done, seconds }]
+  steps       Json
+  forkRepo    String?
+  startedAt   DateTime  @default(now())
+  completedAt DateTime?
+  result      Json?
+  student     User      @relation(fields: [studentId], references: [id], onDelete: Cascade)
+}
+
+model Lesson {
+  id              String           @id
+  order           Int
+  title           String
+  summary         String
+  durationMinutes Int
+  /// [{ id, title, body, command? }] — rendered from content/lessons/*.md at seed time
+  steps           Json
+  progress        LessonProgress[]
+}
+
+model LessonProgress {
+  id               String   @id @default(cuid())
+  studentId        String
+  lessonId         String
+  completedStepIds String[]
+  updatedAt        DateTime @updatedAt
+  student          User     @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  lesson           Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([studentId, lessonId])
+}
+
+model SandboxReview {
+  id        String   @id @default(cuid())
+  studentId String?
+  prNumber  Int
+  prTitle   String
+  branch    String
+  url       String
+  checks    Json
+  comment   String
+  createdAt DateTime @default(now())
+  student   User?    @relation(fields: [studentId], references: [id], onDelete: SetNull)
+}
+
+// ---------------------------------------------------------------- replay + live issues
+
+model ReplayIssue {
+  id               String          @id
+  repo             String
+  issueNumber      Int
+  title            String
+  body             String
+  language         String
+  fixPrNumber      Int
+  parentCommit     String
+  filesChanged     String[]
+  difficulty       Difficulty
+  skills           String[]
+  estimatedMinutes Int             @default(30)
+  testCommand      String
+  hints            String[]
+  realDiff         String          @default("")
+  /// Pre-built Docker image with the repo at parentCommit and dependencies installed.
+  image            String          @default("")
+  /// Snapshot of the files the student sees: [{ path, language, content }]
+  files            Json            @default("[]")
+  createdAt        DateTime        @default(now())
+  attempts         ReplayAttempt[]
+
+  @@unique([repo, issueNumber])
+}
+
+model ReplayAttempt {
+  id              String      @id @default(cuid())
+  studentId       String
+  replayIssueId   String
+  diff            String
+  testsPassed     Int
+  testsTotal      Int         @default(0)
+  similarityScore Float
+  hintsUsed       Int
+  score           Float
+  createdAt       DateTime    @default(now())
+  student         User        @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  replayIssue     ReplayIssue @relation(fields: [replayIssueId], references: [id], onDelete: Cascade)
+}
+
+model LiveIssue {
+  id                String   @id @default(cuid())
+  repo              String
+  issueNumber       Int
+  title             String
+  body              String
+  labels            String[]
+  skills            String[]
+  language          String   @default("")
+  url               String
+  comments          Int      @default(0)
+  repoMergesLast30d Int      @default(0)
+  lastSynced        DateTime @default(now())
+
+  @@unique([repo, issueNumber])
+}
+
+model Contribution {
+  id        String             @id @default(cuid())
+  studentId String
+  repo      String
+  prNumber  Int
+  title     String             @default("")
+  url       String             @default("")
+  status    ContributionStatus
+  skills    String[]
+  mergedAt  DateTime?
+  createdAt DateTime           @default(now())
+  student   User               @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([repo, prNumber])
+}
+
+model ExplainBack {
+  id          String   @id @default(cuid())
+  studentId   String
+  sourceType  String // replay | pr
+  sourceId    String
+  sourceTitle String   @default("")
+  skill       String   @default("")
+  diff        String
+  /// [{ id, kind, text, rubric }] — rubric never leaves the server
+  questions   Json
+  answers     Json?
+  grades      Json?
+  attempts    Int      @default(0)
+  passed      Boolean?
+  status      String   @default("pending") // pending | passed | retry | failed
+  hint        String?
+  createdAt   DateTime @default(now())
+  student     User     @relation(fields: [studentId], references: [id], onDelete: Cascade)
+}
+
+// ---------------------------------------------------------------- companies, problems, ratings
+
+model Company {
+  id       String          @id @default(cuid())
+  name     String          @unique
+  website  String          @default("")
+  verified Boolean         @default(false)
+  about    String          @default("")
+  domain   String          @default("")
+  members  CompanyMember[]
+  problems Problem[]
+}
+
+model CompanyMember {
+  userId    String  @id
+  companyId String
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  company   Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+}
+
+model Problem {
+  id                   String        @id @default(cuid())
+  companyId            String
+  title                String
+  rawText              String
+  /// ProblemCard: { title, summary, deliverables, skills, dataAvailable, timeline, difficulty, difficultyReason }
+  card                 Json
+  type                 ProblemType
+  minRung              Int
+  difficulty           Difficulty
+  difficultyOverridden Boolean       @default(false)
+  /// [{ name, weight }]
+  skills               Json
+  status               ProblemStatus @default(draft)
+  createdAt            DateTime      @default(now())
+  company              Company       @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  applications         Application[]
+  submissions          Submission[]
+  ratings              Rating[]
+  teams                Team[]
+}
+
+model Application {
+  id         String            @id @default(cuid())
+  problemId  String
+  studentId  String?
+  teamId     String?
+  proposal   String
+  matchScore Float             @default(0)
+  reasons    String[]
+  status     ApplicationStatus @default(pending)
+  createdAt  DateTime          @default(now())
+  problem    Problem           @relation(fields: [problemId], references: [id], onDelete: Cascade)
+  student    User?             @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  team       Team?             @relation(fields: [teamId], references: [id], onDelete: Cascade)
+
+  @@unique([problemId, studentId])
+}
+
+model Submission {
+  id            String   @id @default(cuid())
+  problemId     String
+  studentId     String
+  summary       String
+  prUrl         String
+  diff          String   @default("")
+  explainBackId String?
+  submittedAt   DateTime @default(now())
+  problem       Problem  @relation(fields: [problemId], references: [id], onDelete: Cascade)
+  student       User     @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  rating        Rating?
+}
+
+model Rating {
+  id           String     @id @default(cuid())
+  problemId    String
+  studentId    String
+  submissionId String     @unique
+  stars        Int
+  feedback     String
+  hireInterest Boolean    @default(false)
+  createdAt    DateTime   @default(now())
+  problem      Problem    @relation(fields: [problemId], references: [id], onDelete: Cascade)
+  student      User       @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  submission   Submission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+}
+
+// ---------------------------------------------------------------- teams + milestones
+
+model Team {
+  id             String           @id @default(cuid())
+  name           String
+  problemId      String
+  repoUrl        String           @default("")
+  facultyGuideId String?
+  mentorId       String?
+  createdAt      DateTime         @default(now())
+  problem        Problem          @relation(fields: [problemId], references: [id], onDelete: Cascade)
+  facultyGuide   User?            @relation("FacultyGuide", fields: [facultyGuideId], references: [id])
+  mentor         User?            @relation("Mentor", fields: [mentorId], references: [id])
+  members        TeamMember[]
+  milestones     Milestone[]
+  summaries      WeeklySummary[]
+  activity       TeamActivity[]
+  applications   Application[]
+}
+
+model TeamMember {
+  id        String @id @default(cuid())
+  teamId    String
+  studentId String
+  role      String @default("")
+  team      Team   @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  student   User   @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([teamId, studentId])
+}
+
+model Milestone {
+  id           String          @id @default(cuid())
+  teamId       String
+  title        String
+  dueDate      DateTime
+  status       MilestoneStatus @default(todo)
+  evidenceUrl  String?
+  needsSignoff Boolean         @default(false)
+  signedOff    Boolean         @default(false)
+  createdAt    DateTime        @default(now())
+  team         Team            @relation(fields: [teamId], references: [id], onDelete: Cascade)
+}
+
+/// PRs, commits and check-ins linked to a team (from the GitHub webhook) — input to the weekly summary.
+model TeamActivity {
+  id          String   @id @default(cuid())
+  teamId      String
+  kind        String // pr | commit | checkin
+  title       String
+  author      String
+  state       String   @default("")
+  number      Int?
+  milestoneId String?
+  createdAt   DateTime @default(now())
+  team        Team     @relation(fields: [teamId], references: [id], onDelete: Cascade)
+
+  @@index([teamId, createdAt])
+}
+
+model WeeklySummary {
+  id        String   @id @default(cuid())
+  teamId    String
+  weekOf    DateTime
+  lines     String[]
+  createdAt DateTime @default(now())
+  team      Team     @relation(fields: [teamId], references: [id], onDelete: Cascade)
+
+  @@unique([teamId, weekOf])
+}
+
+// ---------------------------------------------------------------- notifications + helpers
+
+model Notification {
+  id        String           @id @default(cuid())
+  userId    String
+  kind      NotificationKind
+  title     String
+  body      String
+  href      String
+  read      Boolean          @default(false)
+  createdAt DateTime         @default(now())
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, read])
+}
+
+/// Repo explainer index (F7, H9). kind = code | folder_summary. Embedding = bge-small (384 dims).
+model CodeChunk {
+  id        String                      @id @default(cuid())
+  repo      String
+  commit    String
+  path      String
+  startLine Int
+  endLine   Int
+  content   String
+  kind      String                      @default("code")
+  embedding Unsupported("vector(384)")?
+
+  @@index([repo, path])
+}
+
+/// H8 feature flags; missing rows fall back to the defaults in lib/flags.ts.
+model FeatureFlag {
+  key       String   @id
+  enabled   Boolean
+  updatedAt DateTime @updatedAt
+}
+
+/// H10 request log: every API error with the user and route.
+model RequestLog {
+  id        String   @id @default(cuid())
+  requestId String
+  userId    String?
+  method    String
+  route     String
+  status    Int
+  message   String
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}

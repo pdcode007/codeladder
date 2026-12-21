@@ -1,26 +1,33 @@
 {
   "name": "codeladder",
-  "version": "0.1.0",
   "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "mock"
+  ],
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "dev": "npm run dev -w @codeladder/web",
+    "dev:worker": "npm run dev -w @codeladder/worker",
+    "dev:ai": "cd services/ai && python -m uvicorn app.main:app --reload --port 8000",
+    "build": "npm run build -w @codeladder/web",
+    "lint": "npm run lint -w @codeladder/web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "db:migrate": "npm run db:migrate -w @codeladder/web",
+    "db:generate": "npm run db:generate -w @codeladder/web",
+    "seed": "npm run seed -w @codeladder/web",
+    "reset": "npm run reset -w @codeladder/web",
+    "generate-types": "node scripts/generate-types.mjs",
+    "replay-image": "tsx scripts/build-replay-image.ts"
   },
-  "dependencies": {
-    "next": "16.5.3",
-    "react": "19.3.1",
-    "react-dom": "19.3.1"
+  "engines": {
+    "node": ">=22"
   },
-  "devDependencies": {
-    "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^10",
-    "eslint-config-next": "16.5.3",
-    "tailwindcss": "4.3.3",
-    "typescript": "^5"
+  "allowScripts": {
+    "prisma@7.10.1": true,
+    "@prisma/engines@7.10.1": true,
+    "esbuild@0.28.2": true,
+    "msgpackr-extract@3.0.7": true
   }
 }

@@ -1,0 +1,2639 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "CodeLadder AI service",
+    "description": "Matching, explainer, replay, explain-back, problem structuring, teams and summaries.",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "H12"
+        ],
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/placement": {
+      "post": {
+        "tags": [
+          "F3"
+        ],
+        "summary": "Post Placement",
+        "operationId": "post_placement_placement_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlacementRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlacementResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/match/issues": {
+      "post": {
+        "tags": [
+          "F6"
+        ],
+        "summary": "Post Match Issues",
+        "operationId": "post_match_issues_match_issues_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MatchIssuesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MatchIssuesResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/match/applicants": {
+      "post": {
+        "tags": [
+          "F12"
+        ],
+        "summary": "Post Match Applicants",
+        "operationId": "post_match_applicants_match_applicants_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MatchApplicantsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MatchApplicantsResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/explain": {
+      "post": {
+        "tags": [
+          "F7"
+        ],
+        "summary": "Post Explain",
+        "operationId": "post_explain_explain_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExplainRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExplainResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/replay/run": {
+      "post": {
+        "tags": [
+          "F5"
+        ],
+        "summary": "Post Replay Run",
+        "operationId": "post_replay_run_replay_run_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReplayRunRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReplayRunResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/explain-back/questions": {
+      "post": {
+        "tags": [
+          "F8"
+        ],
+        "summary": "Post Explainback Questions",
+        "operationId": "post_explainback_questions_explain_back_questions_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExplainBackQuestionsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExplainBackQuestionsResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/explain-back/grade": {
+      "post": {
+        "tags": [
+          "F8"
+        ],
+        "summary": "Post Explainback Grade",
+        "operationId": "post_explainback_grade_explain_back_grade_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExplainBackGradeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExplainBackGradeResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/problems/structure": {
+      "post": {
+        "tags": [
+          "F11"
+        ],
+        "summary": "Post Problem Structure",
+        "operationId": "post_problem_structure_problems_structure_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StructureProblemRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StructureProblemResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/problems/difficulty": {
+      "post": {
+        "tags": [
+          "F14"
+        ],
+        "summary": "Post Problem Difficulty",
+        "operationId": "post_problem_difficulty_problems_difficulty_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DifficultyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DifficultyResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/teams/suggest": {
+      "post": {
+        "tags": [
+          "F15"
+        ],
+        "summary": "Post Teams Suggest",
+        "operationId": "post_teams_suggest_teams_suggest_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TeamSuggestRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeamSuggestResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/mentors/suggest": {
+      "post": {
+        "tags": [
+          "F16"
+        ],
+        "summary": "Post Mentors Suggest",
+        "operationId": "post_mentors_suggest_mentors_suggest_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MentorSuggestRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MentorSuggestResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/summary/weekly": {
+      "post": {
+        "tags": [
+          "F18"
+        ],
+        "summary": "Post Summary Weekly",
+        "operationId": "post_summary_weekly_summary_weekly_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WeeklySummaryRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WeeklySummaryResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/index/repo": {
+      "post": {
+        "tags": [
+          "F7",
+          "H9"
+        ],
+        "summary": "Post Index Repo",
+        "operationId": "post_index_repo_index_repo_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IndexRepoRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IndexRepoResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sandbox/review": {
+      "post": {
+        "tags": [
+          "F4"
+        ],
+        "summary": "Post Sandbox Review",
+        "operationId": "post_sandbox_review_sandbox_review_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SandboxReviewRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SandboxReviewResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/issues/tag": {
+      "post": {
+        "tags": [
+          "F6"
+        ],
+        "summary": "Post Issue Tag",
+        "operationId": "post_issue_tag_issues_tag_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TagIssueRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TagIssueResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ApplicantForMatching": {
+        "properties": {
+          "applicationId": {
+            "type": "string",
+            "title": "Applicationid"
+          },
+          "studentId": {
+            "type": "string",
+            "title": "Studentid"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "skills": {
+            "items": {
+              "$ref": "#/components/schemas/SkillLevel"
+            },
+            "type": "array",
+            "title": "Skills"
+          },
+          "proposal": {
+            "type": "string",
+            "title": "Proposal"
+          },
+          "pastRating": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pastrating"
+          }
+        },
+        "type": "object",
+        "required": [
+          "applicationId",
+          "studentId",
+          "name",
+          "skills",
+          "proposal"
+        ],
+        "title": "ApplicantForMatching"
+      },
+      "BotCheck": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "passed": {
+            "type": "boolean",
+            "title": "Passed"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "label",
+          "passed",
+          "note"
+        ],
+        "title": "BotCheck"
+      },
+      "CodeReference": {
+        "properties": {
+          "path": {
+            "type": "string",
+            "title": "Path"
+          },
+          "line": {
+            "type": "integer",
+            "title": "Line"
+          },
+          "endLine": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Endline"
+          }
+        },
+        "type": "object",
+        "required": [
+          "path",
+          "line"
+        ],
+        "title": "CodeReference"
+      },
+      "DifficultyRequest": {
+        "properties": {
+          "skills": {
+            "items": {
+              "$ref": "#/components/schemas/WeightedSkill"
+            },
+            "type": "array",
+            "title": "Skills"
+          },
+          "deliverables": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Deliverables"
+          },
+          "timeline": {
+            "type": "string",
+            "title": "Timeline"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "micro_task",
+              "project"
+            ],
+            "title": "Type"
+          },
+          "skillRarity": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Skillrarity",
+            "description": "Skill -> share of students who have it (0-1). Lower = rarer."
+          }
+        },
+        "type": "object",
+        "required": [
+          "skills",
+          "deliverables",
+          "timeline",
+          "type"
+        ],
+        "title": "DifficultyRequest"
+      },
+      "DifficultyResponse": {
+        "properties": {
+          "difficulty": {
+            "type": "string",
+            "enum": [
+              "Easy",
+              "Medium",
+              "Hard"
+            ],
+            "title": "Difficulty"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "points": {
+            "type": "number",
+            "title": "Points"
+          }
+        },
+        "type": "object",
+        "required": [
+          "difficulty",
+          "reason",
+          "points"
+        ],
+        "title": "DifficultyResponse"
+      },
+      "ExplainBackAnswer": {
+        "properties": {
+          "questionId": {
+            "type": "string",
+            "title": "Questionid"
+          },
+          "answer": {
+            "type": "string",
+            "title": "Answer"
+          }
+        },
+        "type": "object",
+        "required": [
+          "questionId",
+          "answer"
+        ],
+        "title": "ExplainBackAnswer"
+      },
+      "ExplainBackGrade": {
+        "properties": {
+          "questionId": {
+            "type": "string",
+            "title": "Questionid"
+          },
+          "good": {
+            "type": "boolean",
+            "title": "Good"
+          },
+          "feedback": {
+            "type": "string",
+            "title": "Feedback"
+          }
+        },
+        "type": "object",
+        "required": [
+          "questionId",
+          "good",
+          "feedback"
+        ],
+        "title": "ExplainBackGrade"
+      },
+      "ExplainBackGradeRequest": {
+        "properties": {
+          "diff": {
+            "type": "string",
+            "title": "Diff"
+          },
+          "questions": {
+            "items": {
+              "$ref": "#/components/schemas/ExplainBackQuestion"
+            },
+            "type": "array",
+            "title": "Questions"
+          },
+          "answers": {
+            "items": {
+              "$ref": "#/components/schemas/ExplainBackAnswer"
+            },
+            "type": "array",
+            "title": "Answers"
+          }
+        },
+        "type": "object",
+        "required": [
+          "diff",
+          "questions",
+          "answers"
+        ],
+        "title": "ExplainBackGradeRequest"
+      },
+      "ExplainBackGradeResponse": {
+        "properties": {
+          "passed": {
+            "type": "boolean",
+            "title": "Passed"
+          },
+          "grades": {
+            "items": {
+              "$ref": "#/components/schemas/ExplainBackGrade"
+            },
+            "type": "array",
+            "title": "Grades"
+          },
+          "hint": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hint"
+          }
+        },
+        "type": "object",
+        "required": [
+          "passed",
+          "grades",
+          "hint"
+        ],
+        "title": "ExplainBackGradeResponse"
+      },
+      "ExplainBackQuestion": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "why",
+              "what_if",
+              "what_breaks"
+            ],
+            "title": "Kind"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "rubric": {
+            "$ref": "#/components/schemas/RubricItem"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "text",
+          "rubric"
+        ],
+        "title": "ExplainBackQuestion"
+      },
+      "ExplainBackQuestionsRequest": {
+        "properties": {
+          "diff": {
+            "type": "string",
+            "title": "Diff"
+          },
+          "context": {
+            "type": "string",
+            "title": "Context",
+            "default": ""
+          },
+          "skill": {
+            "type": "string",
+            "title": "Skill",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "diff"
+        ],
+        "title": "ExplainBackQuestionsRequest"
+      },
+      "ExplainBackQuestionsResponse": {
+        "properties": {
+          "questions": {
+            "items": {
+              "$ref": "#/components/schemas/ExplainBackQuestion"
+            },
+            "type": "array",
+            "title": "Questions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "questions"
+        ],
+        "title": "ExplainBackQuestionsResponse"
+      },
+      "ExplainFile": {
+        "properties": {
+          "path": {
+            "type": "string",
+            "title": "Path"
+          },
+          "content": {
+            "type": "string",
+            "title": "Content"
+          }
+        },
+        "type": "object",
+        "required": [
+          "path",
+          "content"
+        ],
+        "title": "ExplainFile"
+      },
+      "ExplainRequest": {
+        "properties": {
+          "repo": {
+            "type": "string",
+            "title": "Repo"
+          },
+          "question": {
+            "type": "string",
+            "title": "Question"
+          },
+          "path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Path"
+          },
+          "startLine": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Startline"
+          },
+          "endLine": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Endline"
+          },
+          "files": {
+            "items": {
+              "$ref": "#/components/schemas/ExplainFile"
+            },
+            "type": "array",
+            "title": "Files",
+            "description": "Optional file contents; used when the repo isn't indexed in CodeChunk yet."
+          }
+        },
+        "type": "object",
+        "required": [
+          "repo",
+          "question"
+        ],
+        "title": "ExplainRequest"
+      },
+      "ExplainResponse": {
+        "properties": {
+          "answer": {
+            "type": "string",
+            "title": "Answer"
+          },
+          "references": {
+            "items": {
+              "$ref": "#/components/schemas/CodeReference"
+            },
+            "type": "array",
+            "title": "References"
+          },
+          "cached": {
+            "type": "boolean",
+            "title": "Cached"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "llm",
+              "cache",
+              "recorded",
+              "extractive"
+            ],
+            "title": "Source"
+          }
+        },
+        "type": "object",
+        "required": [
+          "answer",
+          "references",
+          "cached",
+          "source"
+        ],
+        "title": "ExplainResponse"
+      },
+      "GithubSignals": {
+        "properties": {
+          "mergedPrsElsewhere": {
+            "type": "integer",
+            "title": "Mergedprselsewhere",
+            "default": 0
+          },
+          "publicRepos": {
+            "type": "integer",
+            "title": "Publicrepos",
+            "default": 0
+          },
+          "languages": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Languages",
+            "description": "Language -> bytes across public repos"
+          }
+        },
+        "type": "object",
+        "title": "GithubSignals"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealthResponse": {
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "title": "Ok"
+          },
+          "mocks": {
+            "type": "boolean",
+            "title": "Mocks"
+          },
+          "database": {
+            "type": "boolean",
+            "title": "Database"
+          },
+          "redis": {
+            "type": "boolean",
+            "title": "Redis"
+          },
+          "llm": {
+            "type": "string",
+            "enum": [
+              "anthropic",
+              "ollama",
+              "recorded-only",
+              "none"
+            ],
+            "title": "Llm"
+          },
+          "embeddings": {
+            "type": "boolean",
+            "title": "Embeddings"
+          },
+          "docker": {
+            "type": "boolean",
+            "title": "Docker"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ok",
+          "mocks",
+          "database",
+          "redis",
+          "llm",
+          "embeddings",
+          "docker"
+        ],
+        "title": "HealthResponse"
+      },
+      "IndexFile": {
+        "properties": {
+          "path": {
+            "type": "string",
+            "title": "Path"
+          },
+          "content": {
+            "type": "string",
+            "title": "Content"
+          }
+        },
+        "type": "object",
+        "required": [
+          "path",
+          "content"
+        ],
+        "title": "IndexFile"
+      },
+      "IndexRepoRequest": {
+        "properties": {
+          "repo": {
+            "type": "string",
+            "title": "Repo"
+          },
+          "commit": {
+            "type": "string",
+            "title": "Commit"
+          },
+          "files": {
+            "items": {
+              "$ref": "#/components/schemas/IndexFile"
+            },
+            "type": "array",
+            "title": "Files"
+          }
+        },
+        "type": "object",
+        "required": [
+          "repo",
+          "commit",
+          "files"
+        ],
+        "title": "IndexRepoRequest"
+      },
+      "IndexRepoResponse": {
+        "properties": {
+          "repo": {
+            "type": "string",
+            "title": "Repo"
+          },
+          "commit": {
+            "type": "string",
+            "title": "Commit"
+          },
+          "filesIndexed": {
+            "type": "integer",
+            "title": "Filesindexed"
+          },
+          "filesSkipped": {
+            "type": "integer",
+            "title": "Filesskipped"
+          },
+          "chunks": {
+            "type": "integer",
+            "title": "Chunks"
+          },
+          "folderSummaries": {
+            "type": "integer",
+            "title": "Foldersummaries"
+          },
+          "embedded": {
+            "type": "boolean",
+            "title": "Embedded"
+          },
+          "saved": {
+            "type": "boolean",
+            "title": "Saved"
+          }
+        },
+        "type": "object",
+        "required": [
+          "repo",
+          "commit",
+          "filesIndexed",
+          "filesSkipped",
+          "chunks",
+          "folderSummaries",
+          "embedded",
+          "saved"
+        ],
+        "title": "IndexRepoResponse"
+      },
+      "IssueForMatching": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "skills": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Skills"
+          },
+          "language": {
+            "type": "string",
+            "title": "Language",
+            "default": ""
+          },
+          "recentMerges": {
+            "type": "integer",
+            "title": "Recentmerges",
+            "description": "PRs merged in the repo in the last 30 days",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "skills"
+        ],
+        "title": "IssueForMatching"
+      },
+      "MatchApplicantsRequest": {
+        "properties": {
+          "problem": {
+            "$ref": "#/components/schemas/ProblemForMatching"
+          },
+          "applicants": {
+            "items": {
+              "$ref": "#/components/schemas/ApplicantForMatching"
+            },
+            "type": "array",
+            "title": "Applicants"
+          }
+        },
+        "type": "object",
+        "required": [
+          "problem",
+          "applicants"
+        ],
+        "title": "MatchApplicantsRequest"
+      },
+      "MatchApplicantsResponse": {
+        "properties": {
+          "ranked": {
+            "items": {
+              "$ref": "#/components/schemas/RankedApplicant"
+            },
+            "type": "array",
+            "title": "Ranked"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ranked"
+        ],
+        "title": "MatchApplicantsResponse"
+      },
+      "MatchIssuesRequest": {
+        "properties": {
+          "student": {
+            "$ref": "#/components/schemas/StudentForMatching"
+          },
+          "issues": {
+            "items": {
+              "$ref": "#/components/schemas/IssueForMatching"
+            },
+            "type": "array",
+            "title": "Issues"
+          }
+        },
+        "type": "object",
+        "required": [
+          "student",
+          "issues"
+        ],
+        "title": "MatchIssuesRequest"
+      },
+      "MatchIssuesResponse": {
+        "properties": {
+          "ranked": {
+            "items": {
+              "$ref": "#/components/schemas/RankedIssue"
+            },
+            "type": "array",
+            "title": "Ranked"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ranked"
+        ],
+        "title": "MatchIssuesResponse"
+      },
+      "MentorCandidate": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "faculty",
+              "industry"
+            ],
+            "title": "Kind"
+          },
+          "domain": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Domain"
+          },
+          "activeTeams": {
+            "type": "integer",
+            "title": "Activeteams"
+          },
+          "capacity": {
+            "type": "integer",
+            "title": "Capacity"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "kind",
+          "domain",
+          "activeTeams",
+          "capacity"
+        ],
+        "title": "MentorCandidate"
+      },
+      "MentorSuggestRequest": {
+        "properties": {
+          "problemSkills": {
+            "items": {
+              "$ref": "#/components/schemas/WeightedSkill"
+            },
+            "type": "array",
+            "title": "Problemskills"
+          },
+          "mentors": {
+            "items": {
+              "$ref": "#/components/schemas/MentorCandidate"
+            },
+            "type": "array",
+            "title": "Mentors"
+          }
+        },
+        "type": "object",
+        "required": [
+          "problemSkills",
+          "mentors"
+        ],
+        "title": "MentorSuggestRequest"
+      },
+      "MentorSuggestResponse": {
+        "properties": {
+          "facultyGuide": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RankedMentor"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "mentor": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RankedMentor"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ranked": {
+            "items": {
+              "$ref": "#/components/schemas/RankedMentor"
+            },
+            "type": "array",
+            "title": "Ranked"
+          }
+        },
+        "type": "object",
+        "required": [
+          "facultyGuide",
+          "mentor",
+          "ranked"
+        ],
+        "title": "MentorSuggestResponse"
+      },
+      "MilestoneActivity": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "todo",
+              "doing",
+              "done"
+            ],
+            "title": "Status"
+          },
+          "dueDate": {
+            "type": "string",
+            "title": "Duedate"
+          }
+        },
+        "type": "object",
+        "required": [
+          "title",
+          "status",
+          "dueDate"
+        ],
+        "title": "MilestoneActivity"
+      },
+      "OnboardingAnswers": {
+        "properties": {
+          "newToGit": {
+            "type": "boolean",
+            "title": "Newtogit"
+          },
+          "contributedOpenSource": {
+            "type": "boolean",
+            "title": "Contributedopensource"
+          },
+          "industryProjects": {
+            "type": "boolean",
+            "title": "Industryprojects"
+          }
+        },
+        "type": "object",
+        "required": [
+          "newToGit",
+          "contributedOpenSource",
+          "industryProjects"
+        ],
+        "title": "OnboardingAnswers"
+      },
+      "PlacementItem": {
+        "properties": {
+          "group": {
+            "type": "string",
+            "enum": [
+              "Git & GitHub",
+              "Languages",
+              "Web",
+              "Backend & Data",
+              "DevOps & Tools",
+              "Engineering practice"
+            ],
+            "title": "Group"
+          },
+          "rung": {
+            "type": "integer",
+            "maximum": 4.0,
+            "minimum": 0.0,
+            "title": "Rung"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "group",
+          "rung",
+          "reason"
+        ],
+        "title": "PlacementItem"
+      },
+      "PlacementRequest": {
+        "properties": {
+          "answers": {
+            "$ref": "#/components/schemas/OnboardingAnswers"
+          },
+          "steps": {
+            "items": {
+              "$ref": "#/components/schemas/SkillCheckStepResult"
+            },
+            "type": "array",
+            "title": "Steps"
+          },
+          "timeLimitSeconds": {
+            "type": "integer",
+            "title": "Timelimitseconds",
+            "default": 1200
+          },
+          "github": {
+            "$ref": "#/components/schemas/GithubSignals"
+          }
+        },
+        "type": "object",
+        "required": [
+          "answers",
+          "steps"
+        ],
+        "title": "PlacementRequest"
+      },
+      "PlacementResponse": {
+        "properties": {
+          "overallRung": {
+            "type": "integer",
+            "maximum": 4.0,
+            "minimum": 0.0,
+            "title": "Overallrung"
+          },
+          "placements": {
+            "items": {
+              "$ref": "#/components/schemas/PlacementItem"
+            },
+            "type": "array",
+            "title": "Placements"
+          },
+          "totalSeconds": {
+            "type": "integer",
+            "title": "Totalseconds"
+          }
+        },
+        "type": "object",
+        "required": [
+          "overallRung",
+          "placements",
+          "totalSeconds"
+        ],
+        "title": "PlacementResponse"
+      },
+      "PrActivity": {
+        "properties": {
+          "number": {
+            "type": "integer",
+            "title": "Number"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "author": {
+            "type": "string",
+            "title": "Author"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "open",
+              "merged",
+              "closed"
+            ],
+            "title": "State"
+          }
+        },
+        "type": "object",
+        "required": [
+          "number",
+          "title",
+          "author",
+          "state"
+        ],
+        "title": "PrActivity"
+      },
+      "ProblemCard": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary"
+          },
+          "deliverables": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Deliverables"
+          },
+          "skills": {
+            "items": {
+              "$ref": "#/components/schemas/WeightedSkill"
+            },
+            "type": "array",
+            "title": "Skills"
+          },
+          "dataAvailable": {
+            "type": "string",
+            "title": "Dataavailable"
+          },
+          "timeline": {
+            "type": "string",
+            "title": "Timeline"
+          },
+          "difficulty": {
+            "type": "string",
+            "enum": [
+              "Easy",
+              "Medium",
+              "Hard"
+            ],
+            "title": "Difficulty"
+          },
+          "difficultyReason": {
+            "type": "string",
+            "title": "Difficultyreason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "title",
+          "summary",
+          "deliverables",
+          "skills",
+          "dataAvailable",
+          "timeline",
+          "difficulty",
+          "difficultyReason"
+        ],
+        "title": "ProblemCard"
+      },
+      "ProblemForMatching": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary"
+          },
+          "skills": {
+            "items": {
+              "$ref": "#/components/schemas/WeightedSkill"
+            },
+            "type": "array",
+            "title": "Skills"
+          },
+          "difficulty": {
+            "type": "string",
+            "enum": [
+              "Easy",
+              "Medium",
+              "Hard"
+            ],
+            "title": "Difficulty"
+          }
+        },
+        "type": "object",
+        "required": [
+          "title",
+          "summary",
+          "skills",
+          "difficulty"
+        ],
+        "title": "ProblemForMatching"
+      },
+      "RankedApplicant": {
+        "properties": {
+          "applicationId": {
+            "type": "string",
+            "title": "Applicationid"
+          },
+          "studentId": {
+            "type": "string",
+            "title": "Studentid"
+          },
+          "score": {
+            "type": "number",
+            "title": "Score"
+          },
+          "matchScore": {
+            "type": "integer",
+            "title": "Matchscore"
+          },
+          "reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reasons"
+          },
+          "verifiedSkills": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Verifiedskills"
+          },
+          "breakdown": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Breakdown"
+          }
+        },
+        "type": "object",
+        "required": [
+          "applicationId",
+          "studentId",
+          "score",
+          "matchScore",
+          "reasons",
+          "verifiedSkills",
+          "breakdown"
+        ],
+        "title": "RankedApplicant"
+      },
+      "RankedIssue": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "score": {
+            "type": "number",
+            "title": "Score"
+          },
+          "matchPercent": {
+            "type": "integer",
+            "title": "Matchpercent"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "closesGap": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Closesgap"
+          },
+          "repoResponsiveness": {
+            "type": "string",
+            "enum": [
+              "fast",
+              "steady",
+              "slow"
+            ],
+            "title": "Reporesponsiveness"
+          },
+          "breakdown": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Breakdown"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "score",
+          "matchPercent",
+          "reason",
+          "closesGap",
+          "repoResponsiveness",
+          "breakdown"
+        ],
+        "title": "RankedIssue"
+      },
+      "RankedMentor": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "faculty",
+              "industry"
+            ],
+            "title": "Kind"
+          },
+          "score": {
+            "type": "number",
+            "title": "Score"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "score",
+          "reason"
+        ],
+        "title": "RankedMentor"
+      },
+      "ReplayFile": {
+        "properties": {
+          "path": {
+            "type": "string",
+            "title": "Path"
+          },
+          "content": {
+            "type": "string",
+            "title": "Content"
+          }
+        },
+        "type": "object",
+        "required": [
+          "path",
+          "content"
+        ],
+        "title": "ReplayFile"
+      },
+      "ReplayRunRequest": {
+        "properties": {
+          "replayIssueId": {
+            "type": "string",
+            "title": "Replayissueid"
+          },
+          "repo": {
+            "type": "string",
+            "title": "Repo"
+          },
+          "parentCommit": {
+            "type": "string",
+            "title": "Parentcommit"
+          },
+          "image": {
+            "type": "string",
+            "title": "Image",
+            "description": "Pre-built Docker image for this repo"
+          },
+          "testCommand": {
+            "type": "string",
+            "title": "Testcommand"
+          },
+          "originalFiles": {
+            "items": {
+              "$ref": "#/components/schemas/ReplayFile"
+            },
+            "type": "array",
+            "title": "Originalfiles"
+          },
+          "files": {
+            "items": {
+              "$ref": "#/components/schemas/ReplayFile"
+            },
+            "type": "array",
+            "title": "Files",
+            "description": "The student's edited files"
+          },
+          "realDiff": {
+            "type": "string",
+            "title": "Realdiff"
+          },
+          "hintsUsed": {
+            "type": "integer",
+            "title": "Hintsused",
+            "default": 0
+          },
+          "maxHints": {
+            "type": "integer",
+            "title": "Maxhints",
+            "default": 3
+          },
+          "timeoutSeconds": {
+            "type": "integer",
+            "title": "Timeoutseconds",
+            "default": 60
+          }
+        },
+        "type": "object",
+        "required": [
+          "replayIssueId",
+          "repo",
+          "parentCommit",
+          "image",
+          "testCommand",
+          "originalFiles",
+          "files",
+          "realDiff"
+        ],
+        "title": "ReplayRunRequest"
+      },
+      "ReplayRunResponse": {
+        "properties": {
+          "ran": {
+            "type": "boolean",
+            "title": "Ran"
+          },
+          "testsPassed": {
+            "type": "integer",
+            "title": "Testspassed"
+          },
+          "testsTotal": {
+            "type": "integer",
+            "title": "Teststotal"
+          },
+          "testOutput": {
+            "type": "string",
+            "title": "Testoutput"
+          },
+          "yourDiff": {
+            "type": "string",
+            "title": "Yourdiff"
+          },
+          "similarity": {
+            "type": "number",
+            "title": "Similarity"
+          },
+          "score": {
+            "type": "number",
+            "title": "Score"
+          },
+          "breakdown": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Breakdown"
+          },
+          "explanation": {
+            "type": "string",
+            "title": "Explanation"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ran",
+          "testsPassed",
+          "testsTotal",
+          "testOutput",
+          "yourDiff",
+          "similarity",
+          "score",
+          "breakdown",
+          "explanation"
+        ],
+        "title": "ReplayRunResponse"
+      },
+      "RubricItem": {
+        "properties": {
+          "keywords": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Keywords"
+          },
+          "expected": {
+            "type": "string",
+            "title": "Expected"
+          },
+          "hint": {
+            "type": "string",
+            "title": "Hint"
+          }
+        },
+        "type": "object",
+        "required": [
+          "keywords",
+          "expected",
+          "hint"
+        ],
+        "title": "RubricItem"
+      },
+      "SandboxReviewRequest": {
+        "properties": {
+          "prTitle": {
+            "type": "string",
+            "title": "Prtitle"
+          },
+          "prBody": {
+            "type": "string",
+            "title": "Prbody"
+          },
+          "branch": {
+            "type": "string",
+            "title": "Branch"
+          },
+          "commitMessages": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Commitmessages"
+          },
+          "authorName": {
+            "type": "string",
+            "title": "Authorname",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "prTitle",
+          "prBody",
+          "branch",
+          "commitMessages"
+        ],
+        "title": "SandboxReviewRequest"
+      },
+      "SandboxReviewResponse": {
+        "properties": {
+          "checks": {
+            "items": {
+              "$ref": "#/components/schemas/BotCheck"
+            },
+            "type": "array",
+            "title": "Checks"
+          },
+          "comment": {
+            "type": "string",
+            "title": "Comment"
+          }
+        },
+        "type": "object",
+        "required": [
+          "checks",
+          "comment"
+        ],
+        "title": "SandboxReviewResponse"
+      },
+      "SkillCheckStepResult": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "fork",
+              "clone",
+              "branch",
+              "edit",
+              "commit",
+              "pr"
+            ],
+            "title": "Id"
+          },
+          "done": {
+            "type": "boolean",
+            "title": "Done"
+          },
+          "seconds": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seconds"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "done"
+        ],
+        "title": "SkillCheckStepResult"
+      },
+      "SkillLevel": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "Beginner",
+              "Working",
+              "Strong"
+            ],
+            "title": "Level"
+          },
+          "verified": {
+            "type": "boolean",
+            "title": "Verified",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "level"
+        ],
+        "title": "SkillLevel"
+      },
+      "StructureProblemRequest": {
+        "properties": {
+          "rawText": {
+            "type": "string",
+            "title": "Rawtext",
+            "default": ""
+          },
+          "pdfBase64": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pdfbase64",
+            "description": "Optional PDF brief (base64). Read by the LLM; needs LLM_API_KEY."
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "micro_task",
+              "project"
+            ],
+            "title": "Type"
+          },
+          "knownSkills": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Knownskills"
+          }
+        },
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "title": "StructureProblemRequest"
+      },
+      "StructureProblemResponse": {
+        "properties": {
+          "card": {
+            "$ref": "#/components/schemas/ProblemCard"
+          },
+          "minRung": {
+            "type": "integer",
+            "title": "Minrung"
+          }
+        },
+        "type": "object",
+        "required": [
+          "card",
+          "minRung"
+        ],
+        "title": "StructureProblemResponse"
+      },
+      "StudentForMatching": {
+        "properties": {
+          "skills": {
+            "items": {
+              "$ref": "#/components/schemas/SkillLevel"
+            },
+            "type": "array",
+            "title": "Skills"
+          },
+          "gaps": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Gaps"
+          }
+        },
+        "type": "object",
+        "required": [
+          "skills"
+        ],
+        "title": "StudentForMatching"
+      },
+      "SuggestedTeam": {
+        "properties": {
+          "memberIds": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Memberids"
+          },
+          "coverage": {
+            "type": "number",
+            "title": "Coverage"
+          },
+          "missingSkills": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Missingskills"
+          },
+          "levelMix": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Levelmix"
+          },
+          "flags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Flags"
+          }
+        },
+        "type": "object",
+        "required": [
+          "memberIds",
+          "coverage",
+          "missingSkills",
+          "levelMix",
+          "flags"
+        ],
+        "title": "SuggestedTeam"
+      },
+      "TagIssueRequest": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "body": {
+            "type": "string",
+            "title": "Body"
+          },
+          "repoLanguage": {
+            "type": "string",
+            "title": "Repolanguage",
+            "default": ""
+          },
+          "knownSkills": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Knownskills"
+          }
+        },
+        "type": "object",
+        "required": [
+          "title",
+          "body"
+        ],
+        "title": "TagIssueRequest"
+      },
+      "TagIssueResponse": {
+        "properties": {
+          "skills": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Skills"
+          }
+        },
+        "type": "object",
+        "required": [
+          "skills"
+        ],
+        "title": "TagIssueResponse"
+      },
+      "TeamCandidate": {
+        "properties": {
+          "studentId": {
+            "type": "string",
+            "title": "Studentid"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "skills": {
+            "items": {
+              "$ref": "#/components/schemas/SkillLevel"
+            },
+            "type": "array",
+            "title": "Skills"
+          },
+          "hoursPerWeek": {
+            "type": "integer",
+            "title": "Hoursperweek"
+          },
+          "workStyle": {
+            "$ref": "#/components/schemas/WorkStyle"
+          }
+        },
+        "type": "object",
+        "required": [
+          "studentId",
+          "name",
+          "skills",
+          "hoursPerWeek",
+          "workStyle"
+        ],
+        "title": "TeamCandidate"
+      },
+      "TeamSuggestRequest": {
+        "properties": {
+          "problemSkills": {
+            "items": {
+              "$ref": "#/components/schemas/WeightedSkill"
+            },
+            "type": "array",
+            "title": "Problemskills"
+          },
+          "candidates": {
+            "items": {
+              "$ref": "#/components/schemas/TeamCandidate"
+            },
+            "type": "array",
+            "title": "Candidates"
+          },
+          "teamSize": {
+            "type": "integer",
+            "maximum": 4.0,
+            "minimum": 3.0,
+            "title": "Teamsize",
+            "default": 4
+          },
+          "maxTeams": {
+            "type": "integer",
+            "title": "Maxteams",
+            "default": 3
+          }
+        },
+        "type": "object",
+        "required": [
+          "problemSkills",
+          "candidates"
+        ],
+        "title": "TeamSuggestRequest"
+      },
+      "TeamSuggestResponse": {
+        "properties": {
+          "teams": {
+            "items": {
+              "$ref": "#/components/schemas/SuggestedTeam"
+            },
+            "type": "array",
+            "title": "Teams"
+          },
+          "unassigned": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unassigned"
+          }
+        },
+        "type": "object",
+        "required": [
+          "teams",
+          "unassigned"
+        ],
+        "title": "TeamSuggestResponse"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "WeeklySummaryRequest": {
+        "properties": {
+          "teamName": {
+            "type": "string",
+            "title": "Teamname"
+          },
+          "weekOf": {
+            "type": "string",
+            "title": "Weekof"
+          },
+          "prs": {
+            "items": {
+              "$ref": "#/components/schemas/PrActivity"
+            },
+            "type": "array",
+            "title": "Prs"
+          },
+          "commitsByAuthor": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Commitsbyauthor"
+          },
+          "checkins": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Checkins"
+          },
+          "milestones": {
+            "items": {
+              "$ref": "#/components/schemas/MilestoneActivity"
+            },
+            "type": "array",
+            "title": "Milestones"
+          }
+        },
+        "type": "object",
+        "required": [
+          "teamName",
+          "weekOf",
+          "prs"
+        ],
+        "title": "WeeklySummaryRequest"
+      },
+      "WeeklySummaryResponse": {
+        "properties": {
+          "lines": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 5,
+            "minItems": 5,
+            "title": "Lines"
+          }
+        },
+        "type": "object",
+        "required": [
+          "lines"
+        ],
+        "title": "WeeklySummaryResponse"
+      },
+      "WeightedSkill": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "weight": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Weight"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "weight"
+        ],
+        "title": "WeightedSkill"
+      },
+      "WorkStyle": {
+        "properties": {
+          "communication": {
+            "type": "string",
+            "enum": [
+              "async",
+              "sync",
+              "mixed"
+            ],
+            "title": "Communication"
+          },
+          "hours": {
+            "type": "string",
+            "enum": [
+              "mornings",
+              "evenings",
+              "flexible"
+            ],
+            "title": "Hours"
+          },
+          "teamRole": {
+            "type": "string",
+            "enum": [
+              "lead",
+              "contributor",
+              "either"
+            ],
+            "title": "Teamrole"
+          }
+        },
+        "type": "object",
+        "required": [
+          "communication",
+          "hours",
+          "teamRole"
+        ],
+        "title": "WorkStyle"
+      }
+    }
+  }
+}

@@ -1,0 +1,240 @@
+import type { Activity, Evidence, Rung, SkillLevel, Student, StudentSkill } from "@codeladder/types";
+import { skillById } from "./skills";
+
+const visibility = { profilePublic: true, showCompanyWork: true, showScores: true };
+
+/** Aarav is the main demo student; the others fill applicant lists and teams. */
+export const students: Student[] = [
+  {
+    id: "s1",
+    name: "Aarav Sharma",
+    username: "aarav",
+    title: "2nd-year B.Tech, CSE",
+    college: "Pune Institute of Technology",
+    year: 2,
+    branch: "Computer Science",
+    bio: "Started with zero Git last semester. Now fixing real bugs in TypeScript and Python projects, and learning data viz.",
+    currentRung: 3,
+    hoursPerWeek: 10,
+    workStyle: { communication: "async", hours: "evenings", teamRole: "contributor" },
+    onboardingAnswers: { newToGit: true, contributedOpenSource: false, industryProjects: false },
+    visibility,
+    githubUrl: "https://github.com/aarav-demo",
+    joinedAt: "2026-07-14T09:00:00Z",
+  },
+  {
+    id: "s2",
+    name: "Diya Patel",
+    username: "diya",
+    title: "4th-year B.Tech, IT",
+    college: "Pune Institute of Technology",
+    year: 4,
+    branch: "Information Technology",
+    bio: "Backend-leaning. Two merged PRs in a payments library, loves retries and idempotency.",
+    currentRung: 4,
+    hoursPerWeek: 12,
+    workStyle: { communication: "mixed", hours: "mornings", teamRole: "lead" },
+    onboardingAnswers: { newToGit: false, contributedOpenSource: true, industryProjects: true },
+    visibility,
+    githubUrl: "https://github.com/diya-demo",
+    joinedAt: "2026-05-02T09:00:00Z",
+  },
+  {
+    id: "s3",
+    name: "Rohan Mehta",
+    username: "rohan",
+    title: "3rd-year B.Tech, CSE",
+    college: "Pune Institute of Technology",
+    year: 3,
+    branch: "Computer Science",
+    bio: "Python and data. Built a cricket stats scraper that got 200 stars.",
+    currentRung: 3,
+    hoursPerWeek: 8,
+    workStyle: { communication: "async", hours: "flexible", teamRole: "either" },
+    onboardingAnswers: { newToGit: false, contributedOpenSource: true, industryProjects: false },
+    visibility,
+    githubUrl: "https://github.com/rohan-demo",
+    joinedAt: "2026-06-10T09:00:00Z",
+  },
+  {
+    id: "s4",
+    name: "Isha Reddy",
+    username: "isha",
+    title: "3rd-year B.Tech, ECE",
+    college: "Hyderabad Engineering College",
+    year: 3,
+    branch: "Electronics",
+    bio: "Front-end and accessibility. Screen-reader user tester on weekends.",
+    currentRung: 3,
+    hoursPerWeek: 10,
+    workStyle: { communication: "sync", hours: "evenings", teamRole: "contributor" },
+    onboardingAnswers: { newToGit: false, contributedOpenSource: true, industryProjects: false },
+    visibility,
+    githubUrl: "https://github.com/isha-demo",
+    joinedAt: "2026-06-21T09:00:00Z",
+  },
+  {
+    id: "s5",
+    name: "Kabir Singh",
+    username: "kabir",
+    title: "4th-year B.Tech, CSE",
+    college: "Delhi Technical Institute",
+    year: 4,
+    branch: "Computer Science",
+    bio: "DevOps nerd. Dockerises everything, including his mess-menu bot.",
+    currentRung: 4,
+    hoursPerWeek: 14,
+    workStyle: { communication: "async", hours: "mornings", teamRole: "lead" },
+    onboardingAnswers: { newToGit: false, contributedOpenSource: true, industryProjects: true },
+    visibility,
+    githubUrl: "https://github.com/kabir-demo",
+    joinedAt: "2026-04-11T09:00:00Z",
+  },
+  {
+    id: "s6",
+    name: "Sneha Nair",
+    username: "sneha",
+    title: "2nd-year B.Tech, IT",
+    college: "Kochi Institute of Engineering",
+    year: 2,
+    branch: "Information Technology",
+    bio: "React and design systems. Ships tiny, tidy PRs.",
+    currentRung: 3,
+    hoursPerWeek: 6,
+    workStyle: { communication: "async", hours: "evenings", teamRole: "contributor" },
+    onboardingAnswers: { newToGit: false, contributedOpenSource: false, industryProjects: false },
+    visibility,
+    githubUrl: "https://github.com/sneha-demo",
+    joinedAt: "2026-08-01T09:00:00Z",
+  },
+  {
+    id: "s7",
+    name: "Vikram Rao",
+    username: "vikram",
+    title: "3rd-year B.Tech, CSE",
+    college: "Delhi Technical Institute",
+    year: 3,
+    branch: "Computer Science",
+    bio: "Go and Postgres. Writes the tests nobody else wants to write.",
+    currentRung: 4,
+    hoursPerWeek: 10,
+    workStyle: { communication: "mixed", hours: "flexible", teamRole: "either" },
+    onboardingAnswers: { newToGit: false, contributedOpenSource: true, industryProjects: true },
+    visibility,
+    githubUrl: "https://github.com/vikram-demo",
+    joinedAt: "2026-05-19T09:00:00Z",
+  },
+  {
+    id: "s8",
+    name: "Ananya Gupta",
+    username: "ananya",
+    title: "1st-year B.Tech, CSE",
+    college: "Pune Institute of Technology",
+    year: 1,
+    branch: "Computer Science",
+    bio: "Just learned what a pull request is. Excited.",
+    currentRung: 1,
+    hoursPerWeek: 5,
+    workStyle: { communication: "async", hours: "evenings", teamRole: "contributor" },
+    onboardingAnswers: { newToGit: true, contributedOpenSource: false, industryProjects: false },
+    visibility,
+    githubUrl: "https://github.com/ananya-demo",
+    joinedAt: "2026-11-30T09:00:00Z",
+  },
+];
+
+/** The student shown in the demo's Student view. */
+export const demoStudentId = "s1";
+
+type SkillRow = [skillId: string, rung: Rung, level: SkillLevel, verified: boolean, evidenceCount: number];
+
+const rows: Record<string, SkillRow[]> = {
+  // Aarav: Rung 1 Git → Rung 2 open source → Rung 3 company micro-task.
+  s1: [
+    ["git-basics", 3, "Strong", true, 4],
+    ["branching", 3, "Strong", true, 3],
+    ["pull-requests", 3, "Working", true, 3],
+    ["code-review", 2, "Working", true, 2],
+    ["merge-conflicts", 2, "Beginner", false, 1],
+    ["github-issues", 2, "Working", true, 2],
+    ["typescript", 3, "Working", true, 3],
+    ["javascript", 3, "Working", true, 3],
+    ["python", 2, "Beginner", true, 1],
+    ["react", 2, "Working", false, 1],
+    ["html-css", 2, "Working", true, 1],
+    ["accessibility", 3, "Working", true, 1],
+    ["unit-testing", 3, "Working", true, 3],
+    ["debugging", 3, "Working", true, 3],
+    ["code-reading", 2, "Working", true, 2],
+    ["documentation", 2, "Beginner", false, 1],
+    ["nodejs", 1, "Beginner", false, 0],
+    ["sql", 1, "Beginner", false, 0],
+  ],
+  s2: [
+    ["git-basics", 4, "Strong", true, 6], ["pull-requests", 4, "Strong", true, 5], ["code-review", 4, "Strong", true, 4],
+    ["typescript", 4, "Strong", true, 5], ["nodejs", 4, "Strong", true, 4], ["rest-apis", 4, "Strong", true, 3],
+    ["postgresql", 3, "Working", true, 2], ["redis", 3, "Working", true, 2], ["unit-testing", 4, "Strong", true, 4],
+    ["docker", 3, "Working", true, 2], ["observability", 3, "Working", false, 1], ["debugging", 4, "Strong", true, 3],
+  ],
+  s3: [
+    ["git-basics", 3, "Strong", true, 4], ["pull-requests", 3, "Working", true, 3], ["python", 3, "Strong", true, 4],
+    ["fastapi", 3, "Working", true, 2], ["postgresql", 3, "Working", true, 2], ["data-viz", 3, "Working", true, 2],
+    ["sql", 3, "Working", true, 2], ["unit-testing", 2, "Working", false, 1], ["rest-apis", 2, "Working", true, 1],
+  ],
+  s4: [
+    ["git-basics", 3, "Working", true, 3], ["pull-requests", 3, "Working", true, 2], ["react", 3, "Working", true, 3],
+    ["accessibility", 3, "Strong", true, 3], ["html-css", 3, "Strong", true, 3], ["typescript", 2, "Working", true, 2],
+    ["tailwind", 3, "Working", true, 2], ["data-viz", 2, "Beginner", false, 1],
+  ],
+  s5: [
+    ["git-basics", 4, "Strong", true, 5], ["docker", 4, "Strong", true, 4], ["ci-cd", 4, "Strong", true, 3],
+    ["linux-shell", 4, "Strong", true, 3], ["nodejs", 3, "Working", true, 2], ["typescript", 3, "Working", true, 2],
+    ["rest-apis", 3, "Working", true, 2], ["cloud-deploy", 4, "Strong", true, 2], ["observability", 3, "Working", true, 2],
+  ],
+  s6: [
+    ["git-basics", 3, "Working", true, 2], ["pull-requests", 3, "Working", true, 2], ["react", 3, "Working", true, 2],
+    ["nextjs", 2, "Working", false, 1], ["tailwind", 3, "Strong", true, 2], ["typescript", 2, "Beginner", true, 1],
+    ["accessibility", 2, "Beginner", false, 1],
+  ],
+  s7: [
+    ["git-basics", 4, "Strong", true, 5], ["go", 4, "Strong", true, 3], ["postgresql", 4, "Strong", true, 3],
+    ["sql", 4, "Strong", true, 3], ["unit-testing", 4, "Strong", true, 4], ["rest-apis", 3, "Working", true, 2],
+    ["docker", 3, "Working", true, 1], ["data-modelling", 3, "Working", true, 2],
+  ],
+  s8: [["git-basics", 1, "Beginner", false, 1], ["html-css", 1, "Beginner", false, 0], ["python", 1, "Beginner", false, 0]],
+};
+
+export const studentSkills: Record<string, StudentSkill[]> = Object.fromEntries(
+  Object.entries(rows).map(([studentId, list]) => [
+    studentId,
+    list.map(([skillId, rung, level, verified, evidenceCount]) => {
+      const skill = skillById(skillId);
+      if (!skill) throw new Error(`Unknown skill ${skillId} in mock data`);
+      return { skillId, name: skill.name, group: skill.group, rung, level, verified, evidenceCount };
+    }),
+  ]),
+);
+
+/** Aarav's proof trail, oldest first. */
+export const evidence: Evidence[] = [
+  { id: "e1", studentId: "s1", skillId: "git-basics", type: "pr", title: "Sandbox PR #12: first pull request", url: "https://github.com/codeladder-sandbox/playground/pull/12", score: null, isPrivate: false, createdAt: "2026-07-20T10:00:00Z" },
+  { id: "e2", studentId: "s1", skillId: "branching", type: "pr", title: "Sandbox PR #19: feature branch + clean history", url: "https://github.com/codeladder-sandbox/playground/pull/19", score: null, isPrivate: false, createdAt: "2026-07-26T10:00:00Z" },
+  { id: "e3", studentId: "s1", skillId: "typescript", type: "replay", title: "Replay: tinyshop/cart-utils#41 discount rounding", url: "/student/replay/rp1", score: 88, isPrivate: false, createdAt: "2026-08-14T10:00:00Z" },
+  { id: "e4", studentId: "s1", skillId: "typescript", type: "explain_back", title: "Explain-back on cart-utils#41 fix", url: "/student/explainback/eb0", score: 100, isPrivate: false, createdAt: "2026-08-14T11:00:00Z" },
+  { id: "e5", studentId: "s1", skillId: "unit-testing", type: "replay", title: "Replay: tinyshop/cart-utils#33 empty cart total", url: "/student/replay/rp2", score: 92, isPrivate: false, createdAt: "2026-08-22T10:00:00Z" },
+  { id: "e6", studentId: "s1", skillId: "pull-requests", type: "pr", title: "Merged: readable-dates#214 fix timezone in relative()", url: "https://github.com/readable-dates/readable-dates/pull/214", score: null, isPrivate: false, createdAt: "2026-09-18T10:00:00Z" },
+  { id: "e7", studentId: "s1", skillId: "debugging", type: "pr", title: "Merged: tinyshop/cart-utils#61 negative totals", url: "https://github.com/tinyshop/cart-utils/pull/61", score: null, isPrivate: false, createdAt: "2026-10-03T10:00:00Z" },
+  { id: "e8", studentId: "s1", skillId: "debugging", type: "explain_back", title: "Explain-back on cart-utils#61", url: "/student/explainback/eb0", score: 67, isPrivate: false, createdAt: "2026-10-03T12:00:00Z" },
+  { id: "e9", studentId: "s1", skillId: "accessibility", type: "company_rating", title: "Micro-task: keyboard navigation in course menu", url: null, score: 5, isPrivate: true, verifiedBy: "Pixelforge Studio", createdAt: "2026-11-12T10:00:00Z" },
+  { id: "e10", studentId: "s1", skillId: "code-review", type: "mentor_note", title: "Mentor note: clear, well-scoped review comments", url: null, score: null, isPrivate: false, verifiedBy: "Dr. Meera Iyer", createdAt: "2026-11-20T10:00:00Z" },
+  { id: "e11", studentId: "s1", skillId: "github-issues", type: "pr", title: "Merged: readable-dates#230 docs for locale option", url: "https://github.com/readable-dates/readable-dates/pull/230", score: null, isPrivate: false, createdAt: "2026-11-28T10:00:00Z" },
+  { id: "e12", studentId: "s1", skillId: "code-reading", type: "replay", title: "Replay: readable-dates#198 week start", url: "/student/replay/rp4", score: 74, isPrivate: false, createdAt: "2026-12-05T10:00:00Z" },
+];
+
+export const activity: Activity[] = [
+  { id: "a1", kind: "rating", title: "Pixelforge Studio rated your work 5★", detail: "Keyboard navigation micro-task · Rung 4 unlocked for Accessibility", href: "/p/aarav", createdAt: "2026-12-19T15:20:00Z" },
+  { id: "a2", kind: "milestone", title: "Milestone moved to Doing", detail: "Team Sprout · Yield chart with filters", href: "/student/team/t1", createdAt: "2026-12-18T11:00:00Z" },
+  { id: "a3", kind: "explain_back", title: "Explain-back passed", detail: "cart-utils#61 · Debugging verified", href: "/student/skills", createdAt: "2026-12-12T09:30:00Z" },
+  { id: "a4", kind: "replay", title: "Replay scored 74", detail: "readable-dates#198 week start", href: "/student/replay/rp4", createdAt: "2026-12-05T10:00:00Z" },
+  { id: "a5", kind: "application", title: "Applied to a micro-task", detail: "Nimbus Labs · Webhook retries with backoff", href: "/student/tasks", createdAt: "2026-12-02T18:00:00Z" },
+];

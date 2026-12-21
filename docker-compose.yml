@@ -1,0 +1,59 @@
+# CodeLadder local stack.
+#   docker compose up -d                 -> Postgres (pgvector) + Redis
+#   docker compose --profile ai up -d    -> also the AI service on :8000
+# The web app and worker run on the host (npm run dev / npm run dev:worker).
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: codeladder
+      POSTGRES_PASSWORD: codeladder
+      POSTGRES_DB: codeladder
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U codeladder"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  ai:
+    profiles: ["ai"]
+    build:
+      context: ./services/ai
+      args:
+        # true = also install sentence-transformers + tree-sitter (bigger image, better search)
+        WITH_ML: "false"
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://codeladder:codeladder@db:5432/codeladder
+      REDIS_URL: redis://redis:6379
+      PROMPTS_DIR: /prompts
+      # Replay tests need Docker. Inside this container there is none, so replay runs
+      # report "sandbox unavailable". Run the AI service on the host for replay grading.
+      REPLAY_DOCKER: "false"
+    volumes:
+      - ./prompts:/prompts:ro
+      - ./services/ai/recorded:/app/recorded
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+volumes:
+  pgdata:

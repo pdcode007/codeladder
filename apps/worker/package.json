@@ -1,0 +1,27 @@
+{
+  "name": "@codeladder/worker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "BullMQ background jobs: GitHub issue sync, repo indexing, replay mining, weekly summaries.",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "enqueue": "tsx src/enqueue.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@codeladder/types": "*",
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "bullmq": "^6.9.0",
+    "ioredis": "^5.11.1",
+    "octokit": "^5.0.7",
+    "tsx": "^4.23.16"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "prisma": "7.10.1",
+    "typescript": "^5"
+  }
+}

@@ -1,0 +1,246 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * CodeLadder design tokens.
+ * Deep navy theme with electric-blue glow and light sans + serif-italic type (UI reference).
+ * Components must use these tokens (bg-background, text-primary, shadow-glow, ...)
+ * and never raw colour values.
+ */
+
+@theme inline {
+  /* Colours (shadcn semantic tokens) */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Brand colours */
+  --color-brand-ice: var(--brand-ice);
+  --color-brand-sky: var(--brand-sky);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-indigo: var(--brand-indigo);
+  --color-code: var(--code);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+
+  /* Status colours */
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+
+  /* Charts */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Sidebar */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Typography (fonts loaded with next/font in app/layout.tsx) */
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-inter);
+  --font-serif: var(--font-instrument-serif);
+  --font-mono: var(--font-jetbrains-mono);
+
+  /* Corner radius */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Shadows / glows */
+  --shadow-card: 0 1px 0 0 oklch(1 0 0 / 6%) inset, 0 12px 32px -16px oklch(0.05 0.03 268 / 90%);
+  --shadow-glow: 0 0 0 1px oklch(0.64 0.19 262 / 45%), 0 10px 40px -8px oklch(0.64 0.19 262 / 55%);
+  --shadow-glow-purple: 0 0 0 1px oklch(0.8 0.12 245 / 35%), 0 10px 40px -10px oklch(0.8 0.12 245 / 40%);
+
+  /* Layout sizes */
+  --spacing-topbar: 4rem;
+  --spacing-sidebar: 16rem;
+  --container-page: 80rem;
+}
+
+:root {
+  --radius: 0.875rem;
+
+  /* Deep navy base (from the UI reference) */
+  --background: oklch(0.135 0.04 268);
+  --foreground: oklch(0.97 0.008 250);
+  --surface: oklch(0.165 0.045 266);
+  --surface-raised: oklch(0.21 0.055 264);
+  --code: oklch(0.12 0.035 268);
+
+  --card: oklch(0.17 0.045 266 / 72%);
+  --card-foreground: oklch(0.97 0.008 250);
+  --popover: oklch(0.18 0.05 266);
+  --popover-foreground: oklch(0.97 0.008 250);
+
+  /* Brand: ice -> sky -> electric blue -> indigo */
+  --brand-ice: oklch(0.9 0.06 235);
+  --brand-sky: oklch(0.8 0.12 245);
+  --brand-blue: oklch(0.64 0.19 262);
+  --brand-indigo: oklch(0.5 0.21 270);
+
+  --primary: var(--brand-blue);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.22 0.05 265);
+  --secondary-foreground: oklch(0.97 0.008 250);
+  --muted: oklch(0.21 0.045 265);
+  --muted-foreground: oklch(0.72 0.04 258);
+  --accent: oklch(0.25 0.08 262);
+  --accent-foreground: oklch(0.97 0.008 250);
+
+  --destructive: oklch(0.66 0.2 22);
+  --success: oklch(0.76 0.15 165);
+  --warning: oklch(0.82 0.14 80);
+  --info: var(--brand-sky);
+
+  --border: oklch(0.8 0.08 255 / 13%);
+  --input: oklch(0.8 0.08 255 / 16%);
+  --ring: oklch(0.64 0.19 262 / 70%);
+
+  --chart-1: var(--brand-blue);
+  --chart-2: var(--brand-sky);
+  --chart-3: var(--brand-indigo);
+  --chart-4: var(--brand-ice);
+  --chart-5: oklch(0.6 0.1 230);
+
+  --sidebar: oklch(0.12 0.035 268 / 85%);
+  --sidebar-foreground: oklch(0.86 0.02 255);
+  --sidebar-primary: var(--brand-blue);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.22 0.06 264);
+  --sidebar-accent-foreground: oklch(0.99 0 0);
+  --sidebar-border: oklch(0.8 0.08 255 / 10%);
+  --sidebar-ring: oklch(0.64 0.19 262 / 70%);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-heading tracking-[-0.025em];
+  }
+}
+
+/* Reusable brand utilities */
+@utility bg-brand-gradient {
+  background-image: linear-gradient(180deg, oklch(0.72 0.17 255), var(--brand-blue) 55%, var(--brand-indigo));
+}
+
+@utility text-brand-gradient {
+  background-image: linear-gradient(100deg, var(--brand-ice), var(--brand-sky) 45%, var(--brand-blue));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* Serif italic accent word inside a heading ("with AI-led *automation*") */
+@utility font-accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* Page canvas: blue light pooling from the top */
+@utility bg-brand-aura {
+  background-image:
+    radial-gradient(70rem 26rem at 50% -12rem, oklch(0.55 0.2 262 / 22%), transparent 70%),
+    radial-gradient(40rem 30rem at 100% 0%, oklch(0.5 0.21 270 / 10%), transparent 60%);
+}
+
+/* Hero spotlight: the bright blue bloom behind the landing headline */
+@utility bg-hero-glow {
+  background-image:
+    radial-gradient(46rem 30rem at 50% 0%, oklch(0.62 0.21 262 / 85%), oklch(0.45 0.2 266 / 45%) 40%, transparent 72%),
+    radial-gradient(90rem 40rem at 50% -10rem, oklch(0.4 0.17 266 / 50%), transparent 70%);
+}
+
+/* Glass panel: translucent navy, hairline border, soft top highlight */
+@utility glass {
+  background-image: linear-gradient(180deg, oklch(0.24 0.07 262 / 55%), oklch(0.16 0.045 266 / 55%));
+  border: 1px solid oklch(0.8 0.08 255 / 14%);
+  box-shadow: 0 1px 0 0 oklch(1 0 0 / 7%) inset, 0 20px 50px -24px oklch(0.05 0.03 268 / 95%);
+  backdrop-filter: blur(14px);
+}
+
+/* Small rounded label above headings ("+ About our company") */
+@utility eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: 9999px;
+  border: 1px solid oklch(0.8 0.08 255 / 18%);
+  background: oklch(0.25 0.06 262 / 45%);
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: oklch(0.9 0.03 250);
+}
+
+/* Twinkling four-point sparkles in the hero */
+@keyframes cl-twinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1); }
+}
+.cl-sparkle {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: radial-gradient(circle, oklch(1 0 0) 0 1.5px, oklch(0.9 0.06 240 / 60%) 2px, transparent 7px);
+  border-radius: 9999px;
+  filter: drop-shadow(0 0 6px oklch(0.85 0.1 245));
+  animation: cl-twinkle 3.2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cl-sparkle { animation: none; }
+}
+
+/* Monaco: line highlight used by explainer references */
+.cl-highlight-line {
+  background: color-mix(in oklch, var(--brand-blue) 16%, transparent);
+}
+.cl-highlight-gutter {
+  border-left: 3px solid var(--brand-sky);
+  margin-left: 3px;
+}

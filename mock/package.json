@@ -1,0 +1,20 @@
+{
+  "name": "@codeladder/mock",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Typed demo data (Aarav's story, 3 companies, 10 replay issues, 20 live issues). Used by USE_MOCKS=true and by the seed script.",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@codeladder/types": "*"
+  },
+  "devDependencies": {
+    "typescript": "^5"
+  }
+}
