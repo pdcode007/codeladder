@@ -1,23 +1,16 @@
 import Link from "next/link";
+import { BookOpen } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-/** CodeLadder wordmark: 4-rung ladder glyph + name. */
+/** CodeLadder monochrome editorial wordmark. */
 export function Logo({ className, href = "/" }: { className?: string; href?: string }) {
   return (
     <Link href={href} className={cn("flex items-center gap-2.5", className)}>
-      <span className="grid size-8 place-items-center rounded-lg bg-brand-gradient shadow-glow">
-        <svg viewBox="0 0 20 20" className="size-4 text-primary-foreground" aria-hidden>
-          <path
-            d="M6 2v16M14 2v16M6 5h8M6 9h8M6 13h8M6 17h8"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            fill="none"
-          />
-        </svg>
+      <span className="grid size-8 place-items-center rounded-xl bg-[#0b0b0c] text-white shadow-glow">
+        <BookOpen className="size-4" aria-hidden />
       </span>
-      <span className="font-heading text-sm font-semibold tracking-wide">
-        Code<span className="text-brand-gradient">Ladder</span>
+      <span className="font-heading text-lg font-medium tracking-tight text-[#0b0b0c]">
+        Code<span className="italic text-neutral-500">Ladder</span>
       </span>
     </Link>
   );

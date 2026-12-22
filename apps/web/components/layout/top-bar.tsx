@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { LogOut, Search, Settings2, UserX } from "lucide-react";
+import { BookOpen, LogOut, Search, Settings2, UserX } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
+import { GlassButton } from "@/components/liquid-glass";
 import { signOutAction } from "@/app/actions";
 import { api } from "@/lib/api";
 import { initials } from "@/lib/format";
@@ -15,15 +16,24 @@ import { NotificationsMenu } from "./notifications-menu";
 import { RoleSwitcher } from "./role-switcher";
 import { useRole } from "./role-provider";
 import { useSession } from "./session-provider";
+import { useUserWorkspace } from "./user-workspace-provider";
 
 export function TopBar() {
   const { role } = useRole();
   const { user, mocks, reload } = useSession();
+  const { profile } = useUserWorkspace();
   const router = useRouter();
   const [q, setQ] = useState("");
   const demo = ROLE_DEMO_USER[role];
-  const name = mocks ? demo.name : (user?.name ?? "");
-  const subtitle = mocks ? demo.subtitle : user ? ROLE_LABELS[user.role === "admin" ? "student" : user.role] + (user.role === "admin" ? " · admin" : "") : "";
+  const name = profile.onboarded && role === "student" ? profile.name : mocks ? demo.name : (user?.name ?? "");
+  const subtitle =
+    profile.onboarded && role === "student"
+      ? `${profile.skills.length} skills · @${profile.username}`
+      : mocks
+        ? demo.subtitle
+        : user
+          ? ROLE_LABELS[user.role === "admin" ? "student" : user.role] + (user.role === "admin" ? " · admin" : "")
+          : "";
 
   async function stopImpersonating() {
     await api("/api/admin/impersonate", { method: "DELETE" }).catch(() => undefined);
@@ -54,7 +64,7 @@ export function TopBar() {
             if (q.trim()) router.push(`/student/issues?q=${encodeURIComponent(q.trim())}`);
           }}
         >
-          <label className="flex h-9 w-full max-w-sm items-center gap-2 rounded-full border border-border bg-surface px-3.5 text-sm text-muted-foreground focus-within:border-primary/50">
+          <label className="flex h-9 w-full max-w-sm items-center gap-2 rounded-full border border-border bg-surface/90 px-3.5 text-sm text-muted-foreground focus-within:border-primary/50">
             <Search className="size-4 shrink-0" aria-hidden />
             <input
               type="search"
@@ -68,6 +78,9 @@ export function TopBar() {
         </form>
 
         <div className="ml-auto flex items-center gap-3">
+          <GlassButton asChild size="sm" tint={0.75} icon={<BookOpen />} iconPosition="start">
+            <Link href="/">Notebooks</Link>
+          </GlassButton>
           {mocks && <RoleSwitcher />}
           {user?.role === "admin" && !mocks && (
             <Link href="/admin" className="hidden items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-xs text-muted-foreground hover:text-foreground md:flex">
@@ -76,9 +89,11 @@ export function TopBar() {
           )}
           {user && <NotificationsMenu userKey={`${user.id}-${role}`} />}
           <div className="flex items-center gap-2.5">
-            <Avatar className="size-8 ring-1 ring-primary/40">
+            <Avatar className="size-8 ring-1 ring-primary/35">
               {!mocks && user?.avatarUrl && <AvatarImage src={user.avatarUrl} alt="" />}
-              <AvatarFallback className="bg-surface-raised text-xs font-semibold">{mocks ? demo.initials : initials(name || "?")}</AvatarFallback>
+              <AvatarFallback className="bg-surface-raised text-xs font-semibold">
+                {initials(name || demo.name)}
+              </AvatarFallback>
             </Avatar>
             <div className="hidden leading-tight 2xl:block">
               <p className="text-sm font-medium">{name}</p>

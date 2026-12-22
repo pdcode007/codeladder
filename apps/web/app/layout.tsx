@@ -1,26 +1,26 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Poppins, Unbounded } from "next/font/google";
+import { JetBrains_Mono, Newsreader, Plus_Jakarta_Sans } from "next/font/google";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { RoleProvider } from "@/components/layout/role-provider";
 import { SessionProvider } from "@/components/layout/session-provider";
+import { UserWorkspaceProvider } from "@/components/layout/user-workspace-provider";
+import { GlassStyles } from "@/components/liquid-glass";
 import "./globals.css";
 
-// Display headings: wide, extended (like "OPTICORE" in the reference)
-const unbounded = Unbounded({
-  variable: "--font-unbounded",
+const newsreader = Newsreader({
+  variable: "--font-newsreader",
   subsets: ["latin"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
-// Body text: clean geometric sans
-const poppins = Poppins({
-  variable: "--font-poppins",
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
-// Code, labels, small caps accents
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
   subsets: ["latin"],
@@ -28,21 +28,24 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "CodeLadder",
+  title: "CodeLadder — Editorial Field Notebooks",
   description:
-    "From “what is GitHub?” to real company projects — every skill linked to proof.",
+    "Personalized company project notebooks, verified skill proof, and live open-source challenges.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`dark ${unbounded.variable} ${poppins.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${newsreader.variable} ${jakarta.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col bg-background text-foreground">
+        <GlassStyles />
         <SessionProvider>
           <RoleProvider>
-            <TooltipProvider>{children}</TooltipProvider>
+            <UserWorkspaceProvider>
+              <TooltipProvider>{children}</TooltipProvider>
+            </UserWorkspaceProvider>
           </RoleProvider>
         </SessionProvider>
       </body>

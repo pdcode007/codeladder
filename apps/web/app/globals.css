@@ -5,14 +5,10 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * CodeLadder design tokens.
- * Deep navy theme with electric-blue accents (colours from the UI reference).
- * Components must use these tokens (bg-background, text-primary, shadow-glow, ...)
- * and never raw colour values.
+ * CodeLadder Studio — BriefReady Monochrome Black & White + Cardenden Editorial Print.
  */
 
 @theme inline {
-  /* Colours (shadcn semantic tokens) */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -32,7 +28,6 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  /* Brand colours */
   --color-brand-ice: var(--brand-ice);
   --color-brand-sky: var(--brand-sky);
   --color-brand-blue: var(--brand-blue);
@@ -41,19 +36,16 @@
   --color-surface: var(--surface);
   --color-surface-raised: var(--surface-raised);
 
-  /* Status colours */
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-info: var(--info);
 
-  /* Charts */
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
 
-  /* Sidebar */
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -63,12 +55,11 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  /* Typography (fonts loaded with next/font in app/layout.tsx) */
-  --font-sans: var(--font-poppins);
-  --font-heading: var(--font-unbounded);
-  --font-mono: var(--font-jetbrains-mono);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-newsreader), Georgia, serif;
+  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 
-  /* Corner radius */
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -77,70 +68,74 @@
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
 
-  /* Shadows / glows */
-  --shadow-card: 0 1px 0 0 oklch(1 0 0 / 6%) inset, 0 12px 32px -16px oklch(0.05 0.03 268 / 90%);
-  --shadow-glow: 0 0 0 1px oklch(0.64 0.19 262 / 45%), 0 10px 40px -8px oklch(0.64 0.19 262 / 55%);
-  --shadow-glow-purple: 0 0 0 1px oklch(0.8 0.12 245 / 35%), 0 10px 40px -10px oklch(0.8 0.12 245 / 40%);
+  --shadow-card:
+    0 1px 2px rgba(10, 10, 12, 0.03),
+    0 8px 24px -10px rgba(10, 10, 12, 0.07);
+  --shadow-glow:
+    0 1px 2px rgba(10, 10, 12, 0.04),
+    0 12px 28px -12px rgba(10, 10, 12, 0.16);
+  --shadow-glow-purple:
+    0 1px 2px rgba(10, 10, 12, 0.04),
+    0 12px 28px -12px rgba(10, 10, 12, 0.12);
 
-  /* Layout sizes */
   --spacing-topbar: 4rem;
   --spacing-sidebar: 16rem;
-  --container-page: 80rem;
+  --container-page: 84rem;
 }
 
 :root {
   --radius: 0.875rem;
 
-  /* Deep navy base (from the UI reference) */
-  --background: oklch(0.135 0.04 268);
-  --foreground: oklch(0.97 0.008 250);
-  --surface: oklch(0.165 0.045 266);
-  --surface-raised: oklch(0.21 0.055 264);
-  --code: oklch(0.12 0.035 268);
+  /* BriefReady exact Light Monochrome Palette */
+  --background: #fbfbfc;
+  --foreground: #0b0b0c;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --code: #f4f4f6;
 
-  --card: oklch(0.17 0.045 266 / 72%);
-  --card-foreground: oklch(0.97 0.008 250);
-  --popover: oklch(0.18 0.05 266);
-  --popover-foreground: oklch(0.97 0.008 250);
+  --card: rgba(255, 255, 255, 0.88);
+  --card-foreground: #0b0b0c;
+  --popover: #ffffff;
+  --popover-foreground: #0b0b0c;
 
-  /* Brand: ice -> sky -> electric blue -> indigo */
-  --brand-ice: oklch(0.9 0.06 235);
-  --brand-sky: oklch(0.8 0.12 245);
-  --brand-blue: oklch(0.64 0.19 262);
-  --brand-indigo: oklch(0.5 0.21 270);
+  /* Monochrome Black & Slate */
+  --brand-ice: #f4f4f6;
+  --brand-sky: #52525b;
+  --brand-blue: #0b0b0c;
+  --brand-indigo: #18181b;
 
-  --primary: var(--brand-blue);
-  --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.22 0.05 265);
-  --secondary-foreground: oklch(0.97 0.008 250);
-  --muted: oklch(0.21 0.045 265);
-  --muted-foreground: oklch(0.72 0.04 258);
-  --accent: oklch(0.25 0.08 262);
-  --accent-foreground: oklch(0.97 0.008 250);
+  --primary: #0b0b0c;
+  --primary-foreground: #ffffff;
+  --secondary: #f4f4f6;
+  --secondary-foreground: #0b0b0c;
+  --muted: #f4f4f6;
+  --muted-foreground: #52525b;
+  --accent: #f1f1f4;
+  --accent-foreground: #0b0b0c;
 
-  --destructive: oklch(0.66 0.2 22);
-  --success: oklch(0.76 0.15 165);
-  --warning: oklch(0.82 0.14 80);
-  --info: var(--brand-sky);
+  --destructive: #b91c1c;
+  --success: #15803d;
+  --warning: #a16207;
+  --info: #1d4ed8;
 
-  --border: oklch(0.8 0.08 255 / 13%);
-  --input: oklch(0.8 0.08 255 / 16%);
-  --ring: oklch(0.64 0.19 262 / 70%);
+  --border: rgba(10, 10, 12, 0.08);
+  --input: rgba(10, 10, 12, 0.12);
+  --ring: rgba(10, 10, 12, 0.35);
 
-  --chart-1: var(--brand-blue);
-  --chart-2: var(--brand-sky);
-  --chart-3: var(--brand-indigo);
-  --chart-4: var(--brand-ice);
-  --chart-5: oklch(0.6 0.1 230);
+  --chart-1: #0b0b0c;
+  --chart-2: #52525b;
+  --chart-3: #a1a1aa;
+  --chart-4: #d4d4d8;
+  --chart-5: #27272a;
 
-  --sidebar: oklch(0.12 0.035 268 / 85%);
-  --sidebar-foreground: oklch(0.86 0.02 255);
-  --sidebar-primary: var(--brand-blue);
-  --sidebar-primary-foreground: oklch(0.99 0 0);
-  --sidebar-accent: oklch(0.22 0.06 264);
-  --sidebar-accent-foreground: oklch(0.99 0 0);
-  --sidebar-border: oklch(0.8 0.08 255 / 10%);
-  --sidebar-ring: oklch(0.64 0.19 262 / 70%);
+  --sidebar: rgba(255, 255, 255, 0.88);
+  --sidebar-foreground: #27272a;
+  --sidebar-primary: #0b0b0c;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f4f4f6;
+  --sidebar-accent-foreground: #0b0b0c;
+  --sidebar-border: rgba(10, 10, 12, 0.07);
+  --sidebar-ring: rgba(10, 10, 12, 0.3);
 }
 
 @layer base {
@@ -149,10 +144,12 @@
   }
   html {
     @apply font-sans;
-    color-scheme: dark;
+    color-scheme: light;
+    scroll-behavior: smooth;
   }
   body {
     @apply bg-background text-foreground;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
   h1,
   h2,
@@ -161,40 +158,73 @@
   }
 }
 
-/* Reusable brand utilities */
+/* Monochrome BriefReady studio surfaces */
 @utility bg-brand-gradient {
-  background-image: linear-gradient(
-    120deg,
-    var(--brand-sky),
-    var(--brand-blue) 45%,
-    var(--brand-indigo)
-  );
+  background-image: linear-gradient(135deg, #18181b, #0b0b0c);
 }
 
 @utility text-brand-gradient {
-  background-image: linear-gradient(
-    100deg,
-    var(--brand-ice),
-    var(--brand-sky) 45%,
-    var(--brand-blue)
-  );
+  background-image: linear-gradient(120deg, #0b0b0c, #52525b);
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
 }
 
-/* Soft blue glow pooling from the top, behind hero areas and the app canvas */
 @utility bg-brand-aura {
+  background-color: var(--background);
   background-image:
-    radial-gradient(60rem 30rem at 85% -10%, oklch(0.55 0.2 262 / 22%), transparent 60%),
-    radial-gradient(40rem 24rem at 0% 0%, oklch(0.5 0.21 270 / 14%), transparent 60%);
+    radial-gradient(64rem 34rem at 50% -6%, rgba(15, 23, 42, 0.045), transparent 62%),
+    linear-gradient(to right, rgba(15, 23, 42, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.025) 1px, transparent 1px);
+  background-size: auto, 40px 40px, 40px 40px;
+}
+
+/* Cardenden-style crisp monochrome paper & binding shadows */
+.notebook-paper {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(to bottom, transparent 31px, rgba(10, 10, 12, 0.04) 32px);
+  background-size: 100% 32px;
+}
+
+.notebook-spine-gutter-left {
+  background-image: linear-gradient(
+    to left,
+    rgba(10, 10, 12, 0.1) 0%,
+    rgba(10, 10, 12, 0.035) 18px,
+    transparent 56px
+  );
+}
+
+.notebook-spine-gutter-right {
+  background-image: linear-gradient(
+    to right,
+    rgba(10, 10, 12, 0.09) 0%,
+    rgba(10, 10, 12, 0.03) 18px,
+    transparent 56px
+  );
+}
+
+.book-cover-grain {
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 0),
+    linear-gradient(110deg, rgba(255, 255, 255, 0.06) 0%, transparent 25%, rgba(0, 0, 0, 0.22) 100%);
+  background-size: 6px 6px, 100% 100%;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Monaco: line highlight used by explainer references */
 .cl-highlight-line {
-  background: color-mix(in oklch, var(--brand-blue) 16%, transparent);
+  background: rgba(11, 11, 12, 0.08);
 }
 .cl-highlight-gutter {
-  border-left: 3px solid var(--brand-sky);
+  border-left: 3px solid #0b0b0c;
   margin-left: 3px;
 }

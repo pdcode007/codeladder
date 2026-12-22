@@ -56,7 +56,10 @@ export const ROLE_DEMO_USER: Record<Role, { name: string; subtitle: string; init
 export const ROLE_NAV: Record<Role, NavSection[]> = {
   student: [
     {
-      items: [{ label: "Dashboard", href: "/student", icon: LayoutDashboard }],
+      items: [
+        { label: "Notebooks desk", href: "/", icon: BookOpen },
+        { label: "Dashboard", href: "/student", icon: LayoutDashboard },
+      ],
     },
     {
       title: "Climb the ladder",
